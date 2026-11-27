@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="29" fill="#91dc18"/>
+  <circle cx="20" cy="18" r="4.2" fill="#fff"/>
+  <circle cx="42" cy="19" r="4.2" fill="#fff"/>
+  <circle cx="15" cy="37" r="4.2" fill="#fff"/>
+  <circle cx="34" cy="34" r="4.2" fill="#fff"/>
+  <circle cx="47" cy="43" r="4.2" fill="#fff"/>
+  <circle cx="25" cy="51" r="4.2" fill="#fff"/>
+</svg>

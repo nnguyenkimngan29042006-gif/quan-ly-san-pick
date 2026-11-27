@@ -1,0 +1,229 @@
+/* PickleHub: final document scroll and responsive interaction repair.
+   Loaded after every page/role stylesheet to prevent older fixed-height rules winning. */
+html:has(body.app-private) {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scroll-behavior: auto;
+    overscroll-behavior-y: auto !important;
+}
+body.app-private {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    overscroll-behavior-y: auto !important;
+    touch-action: pan-y;
+}
+body.app-private .app-shell {
+    display: flex !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow: visible !important;
+}
+body.app-private .app-main-area {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow: visible !important;
+}
+body.app-private main.app-content {
+    display: block !important;
+    flex: 1 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding-bottom: max(34px, env(safe-area-inset-bottom)) !important;
+    overscroll-behavior-y: auto !important;
+    touch-action: pan-y;
+}
+body.app-private .app-footer {
+    position: relative !important;
+    flex: 0 0 auto !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+body.app-private .app-sidebar {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+}
+body.app-private .app-sidebar-nav {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch;
+}
+body.app-private .table-responsive,
+body.app-private .schedule-timeline-scroll,
+body.app-private .schedule-timeline-grid-wrap,
+body.app-private .booking-timeline-scroll,
+body.app-private .timeline-scroll {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    overscroll-behavior-x: contain !important;
+    -webkit-overflow-scrolling: touch;
+}
+body.app-private .card,
+body.app-private .portal-panel,
+body.app-private .schedule-timeline-card {
+    max-height: none !important;
+}
+/* Do not lock page scroll when a floating chat is opened. Only its own messages scroll. */
+body.app-private:has(.ph-chat-panel:not([hidden])) { overflow: visible !important; }
+.ph-chat { pointer-events: none; }
+.ph-chat-launch, .ph-chat-panel { pointer-events: auto; }
+@media (max-width: 991.98px) {
+    body.app-private .app-shell { display: block !important; }
+    body.app-private .app-main-area { margin-left: 0 !important; }
+    body.app-private .app-sidebar { height: 100vh !important; height: 100dvh !important; }
+}
+@media (max-width: 575.98px) {
+    body.app-private main.app-content { padding-bottom: max(30px, env(safe-area-inset-bottom)) !important; }
+}
+
+/* ================================================================
+   DOCUMENT-LEVEL SCROLL REPAIR — ALL AUTHENTICATED PAGES / ROLES
+   The earlier flex-column app shell could constrain the main content
+   to the viewport on some pages. Use normal document flow so the
+   browser's document scrollbar owns vertical scrolling everywhere.
+   Keep only the sidebar and independent data widgets scrollable.
+   ================================================================ */
+html:has(body.app-private) {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100% !important;
+    max-height: none !important;
+    overflow-x: hidden !important;
+    overflow-y: scroll !important;
+    overscroll-behavior-y: auto !important;
+}
+body.app-private {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    overflow: visible !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+    overscroll-behavior: auto !important;
+    touch-action: pan-y pan-x !important;
+}
+body.app-private .app-shell {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    overflow: visible !important;
+    contain: none !important;
+}
+body.app-private .app-main-area {
+    display: block !important;
+    position: relative !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    overflow: visible !important;
+    contain: none !important;
+}
+body.app-private main.app-content,
+body.app-private .app-content {
+    display: block !important;
+    position: relative !important;
+    flex: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    contain: none !important;
+    touch-action: pan-y pan-x !important;
+    padding-bottom: max(48px, env(safe-area-inset-bottom)) !important;
+}
+body.app-private .app-footer {
+    display: block !important;
+    position: relative !important;
+    flex: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+/* Avoid nested page-level scroll containers clipping whole feature pages. */
+body.app-private .portal-page,
+body.app-private .portal-layout,
+body.app-private .dashboard-page,
+body.app-private .dashboard-content,
+body.app-private .admin-page,
+body.app-private .staff-page,
+body.app-private .customer-page,
+body.app-private .booking-page,
+body.app-private .booking-workspace,
+body.app-private .inventory-page,
+body.app-private .reports-page {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    contain: none !important;
+}
+/* Sidebar remains fixed; its own menu is independently scrollable. */
+body.app-private .app-sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+}
+body.app-private .app-sidebar-nav {
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+}
+/* Horizontal scrolling is limited to actual wide tables/timelines only. */
+body.app-private .table-responsive,
+body.app-private .schedule-timeline-scroll,
+body.app-private .schedule-timeline-grid-wrap,
+body.app-private .booking-timeline-scroll,
+body.app-private .timeline-scroll {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    overscroll-behavior-x: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+}
+@media (max-width: 991.98px) {
+    body.app-private .app-shell { display: block !important; }
+    body.app-private .app-main-area { display: block !important; margin-left: 0 !important; }
+    body.app-private main.app-content { width: 100% !important; }
+}

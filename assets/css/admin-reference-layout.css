@@ -1,0 +1,106 @@
+/* PickleHub reference-matched admin layout: navy court + restrained neon lime */
+body.app-private.app-role-admin, body.app-private.app-role-staff {
+  --ph-navy:#032536; --ph-navy2:#06384a; --ph-lime:#c9f51a; --ph-green:#2cba54;
+  --ph-ink:#102d3b; --ph-line:#dce7e8; background:#eaf1f0; color:var(--ph-ink);
+}
+body.app-private.app-role-admin .app-sidebar, body.app-private.app-role-staff .app-sidebar {
+  width:278px; background:linear-gradient(180deg,#032638 0%,#042b3b 65%,#031f30 100%);
+  border-right:1px solid rgba(201,245,26,.42); box-shadow:7px 0 24px rgba(0,20,30,.16); overflow:hidden;
+}
+body.app-private.app-role-admin .app-sidebar::before, body.app-private.app-role-staff .app-sidebar::before {
+  content:""; position:absolute; inset:auto -26px -18px auto; width:260px; height:300px; opacity:.19;
+  background:url('../images/racket-mark-transparent.png') center bottom/contain no-repeat; pointer-events:none;
+}
+body.app-private.app-role-admin .app-sidebar::after, body.app-private.app-role-staff .app-sidebar::after {
+  content:""; position:absolute; z-index:0; left:-40px; bottom:-80px; width:340px; height:110px;
+  background:linear-gradient(135deg,transparent 0 32%,#a9e900 33% 38%,transparent 39% 60%,#a9e900 61% 66%,transparent 67%); opacity:.7; pointer-events:none;
+}
+body.app-private.app-role-admin .app-sidebar-head, body.app-private.app-role-staff .app-sidebar-head,
+body.app-private.app-role-admin .app-sidebar-nav, body.app-private.app-role-staff .app-sidebar-nav,
+body.app-private.app-role-admin .app-sidebar-account, body.app-private.app-role-staff .app-sidebar-account {position:relative;z-index:1}
+body.app-private.app-role-admin .app-sidebar-head, body.app-private.app-role-staff .app-sidebar-head {padding:22px 20px 18px;border-bottom:1px solid rgba(255,255,255,.14)}
+body.app-private.app-role-admin .app-sidebar-brand strong, body.app-private.app-role-staff .app-sidebar-brand strong {font-size:1.42rem;letter-spacing:-.04em;color:#fff}
+body.app-private.app-role-admin .app-sidebar-brand small, body.app-private.app-role-staff .app-sidebar-brand small {color:#c4d9df}
+body.app-private.app-role-admin .app-nav-section, body.app-private.app-role-staff .app-nav-section {padding:12px 14px 8px}
+body.app-private.app-role-admin .app-nav-caption, body.app-private.app-role-staff .app-nav-caption {color:#9bb9c0;font-size:.72rem;letter-spacing:.12em;font-weight:850;padding:7px 10px 9px}
+body.app-private.app-role-admin .app-nav-link, body.app-private.app-role-staff .app-nav-link {min-height:44px;border-radius:10px;color:#eef8fa;font-weight:650;margin:2px 0;transition:background .15s,color .15s}
+body.app-private.app-role-admin .app-nav-link:hover, body.app-private.app-role-staff .app-nav-link:hover {background:rgba(255,255,255,.09);color:#fff}
+body.app-private.app-role-admin .app-nav-link.active, body.app-private.app-role-staff .app-nav-link.active {background:var(--ph-lime);color:#102d34;font-weight:850;box-shadow:0 4px 16px rgba(201,245,26,.18)}
+body.app-private.app-role-admin .app-nav-link.active .app-nav-icon, body.app-private.app-role-staff .app-nav-link.active .app-nav-icon {color:#102d34}
+body.app-private.app-role-admin .app-sidebar-account, body.app-private.app-role-staff .app-sidebar-account {border-top:1px solid rgba(255,255,255,.17);background:rgba(0,15,25,.16)}
+body.app-private.app-role-admin .app-account-avatar, body.app-private.app-role-staff .app-account-avatar {background:var(--ph-lime);color:#092d39}
+body.app-private.app-role-admin .app-account-detail strong, body.app-private.app-role-staff .app-account-detail strong {color:#fff}
+body.app-private.app-role-admin .app-account-detail small, body.app-private.app-role-staff .app-account-detail small {color:#b6cdd2}
+body.app-private.app-role-admin .app-logout-button, body.app-private.app-role-staff .app-logout-button {border-color:rgba(255,255,255,.34);color:#fff;border-radius:10px}
+body.app-private.app-role-admin .app-main-area, body.app-private.app-role-staff .app-main-area {margin-left:278px}
+body.app-private.app-role-admin .app-content, body.app-private.app-role-staff .app-content {max-width:none;padding:18px clamp(14px,1.6vw,26px) 30px}
+.ph-admin-topbar {height:48px;display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;color:#58727d;font-size:.75rem;font-weight:800;letter-spacing:.07em}
+.ph-topbar-note span {color:#9cbd1d;margin:0 6px}.ph-topbar-actions{display:flex;align-items:center;gap:10px}.ph-topbar-date{padding:8px 13px;border:1px solid #cddcdd;border-radius:10px;background:#fff;color:#183a47;letter-spacing:0;font-size:.8rem}.ph-topbar-logout{width:38px;height:38px;display:grid;place-items:center;border:1px solid #b7d5a4;border-radius:10px;color:#164a3b;text-decoration:none;font-size:1.2rem;background:#fff}
+/* Sport-court page banner */
+body.app-private.app-role-admin .page-heading, body.app-private.app-role-staff .page-heading {
+  min-height:124px;display:flex;align-items:center;justify-content:space-between;gap:18px;position:relative;isolation:isolate;overflow:hidden;
+  margin:0 0 18px;padding:24px 30px;border:0;border-top:4px solid var(--ph-lime);border-radius:18px;
+  background:linear-gradient(90deg,rgba(2,35,52,.98) 0%,rgba(3,49,63,.91) 48%,rgba(3,44,55,.48) 100%),url('../images/courts/pickleball-venue-3-courts.jpg') center 48%/cover no-repeat;
+  box-shadow:0 9px 25px rgba(5,38,52,.13)
+}
+body.app-private.app-role-admin .page-heading::after, body.app-private.app-role-staff .page-heading::after {content:"";position:absolute;z-index:-1;right:3%;top:-42px;width:220px;height:210px;opacity:.25;transform:rotate(-22deg);background:repeating-linear-gradient(90deg,transparent 0 44px,#d8ff68 45px 47px,transparent 48px 92px),repeating-linear-gradient(0deg,transparent 0 44px,#d8ff68 45px 47px,transparent 48px 92px)}
+body.app-private.app-role-admin .page-heading h1, body.app-private.app-role-staff .page-heading h1 {font-size:clamp(1.7rem,2.5vw,2.25rem);font-weight:900;letter-spacing:-.045em;color:#fff;margin:0 0 3px}
+body.app-private.app-role-admin .page-heading .text-muted, body.app-private.app-role-staff .page-heading .text-muted, body.app-private.app-role-admin .page-heading p, body.app-private.app-role-staff .page-heading p {color:#e5f2f3!important;margin:0}
+/* Clean white tables and compact cards */
+body.app-private.app-role-admin .card,body.app-private.app-role-staff .card,body.app-private.app-role-admin .stat-card,body.app-private.app-role-staff .stat-card {border:1px solid #d7e3e4;border-radius:15px;background:#fff;box-shadow:0 6px 22px rgba(8,43,55,.07);overflow:hidden}
+body.app-private.app-role-admin .card-header,body.app-private.app-role-staff .card-header {background:#fff!important;color:#153844;border-bottom:1px solid #e0e9e9}
+body.app-private.app-role-admin .table,body.app-private.app-role-staff .table {--bs-table-color:#183743;margin:0}
+body.app-private.app-role-admin .table thead th,body.app-private.app-role-staff .table thead th {background:#e8f5df;color:#123d3d;border-bottom:1px solid #cbded1;padding:.82rem .8rem;font-size:.78rem;font-weight:850;white-space:nowrap}
+body.app-private.app-role-admin .table tbody td,body.app-private.app-role-staff .table tbody td {padding:.78rem .8rem;border-color:#e8eeee;vertical-align:middle}
+body.app-private.app-role-admin .table-hover>tbody>tr:hover>*,body.app-private.app-role-staff .table-hover>tbody>tr:hover>* {--bs-table-bg-state:#f5faef}
+body.app-private.app-role-admin .form-control,body.app-private.app-role-staff .form-control,body.app-private.app-role-admin .form-select,body.app-private.app-role-staff .form-select {min-height:42px;border:1px solid #cbdcda;border-radius:8px;color:#183a46;background-color:#fff}
+body.app-private.app-role-admin textarea.form-control,body.app-private.app-role-staff textarea.form-control {min-height:auto}
+body.app-private.app-role-admin .form-control:focus,body.app-private.app-role-staff .form-control:focus,body.app-private.app-role-admin .form-select:focus,body.app-private.app-role-staff .form-select:focus {border-color:#8dbd31;box-shadow:0 0 0 .2rem rgba(190,235,40,.2)}
+body.app-private.app-role-admin .btn-success,body.app-private.app-role-staff .btn-success {--bs-btn-bg:#c9f51a;--bs-btn-border-color:#bde719;--bs-btn-hover-bg:#b8e714;--bs-btn-hover-border-color:#a8d80c;--bs-btn-color:#102d34;--bs-btn-hover-color:#102d34;--bs-btn-active-color:#102d34;font-weight:850}
+body.app-private.app-role-admin .btn-outline-success,body.app-private.app-role-staff .btn-outline-success {--bs-btn-color:#176b4b;--bs-btn-border-color:#9ab99b;--bs-btn-hover-bg:#176b4b;--bs-btn-hover-border-color:#176b4b}
+body.app-private.app-role-admin .stat-card,body.app-private.app-role-staff .stat-card {padding:17px 19px;position:relative}
+body.app-private.app-role-admin .stat-label,body.app-private.app-role-staff .stat-label {color:#536e78;font-weight:750}
+body.app-private.app-role-admin .stat-value,body.app-private.app-role-staff .stat-value {color:#0e6b48;font-weight:900}
+body.app-private.app-role-admin .app-footer,body.app-private.app-role-staff .app-footer {background:#e8f0ef;border-top-color:#d7e3e3}
+/* Courts page: form + wide court list */
+body[data-page="courts"] .courts-layout {align-items:start}
+body[data-page="courts"] .courts-form-card {position:sticky;top:14px}
+body[data-page="courts"] .court-thumb {width:76px;height:48px;object-fit:cover;border-radius:8px;display:block}
+/* Schedule matrix */
+.ph-schedule-filter {padding:14px 18px;margin-bottom:16px}
+.ph-schedule-shell {display:grid;grid-template-columns:minmax(210px,250px) minmax(0,1fr);gap:14px;align-items:stretch}
+.ph-calendar-card,.ph-timeline-card,.ph-legend-card {border:1px solid #d6e4e5;border-radius:15px;background:#fff;box-shadow:0 6px 20px rgba(7,42,53,.06);overflow:hidden}
+.ph-calendar-card {padding:18px}.ph-calendar-title,.ph-panel-title {font-weight:850;color:#123d48;margin:0 0 14px}
+.ph-calendar-card input {margin-bottom:12px}.ph-calendar-help {font-size:.8rem;color:#71858c;line-height:1.45}
+.ph-timeline-head {display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 18px;border-bottom:1px solid #e1ebeb}
+.ph-timeline-wrap {overflow-x:auto}.ph-timeline {width:100%;min-width:900px;border-collapse:separate;border-spacing:4px;padding:6px}
+.ph-timeline th {background:#eaf5e3;color:#163f3d;font-size:.72rem;text-align:center;padding:10px 5px;border-radius:7px;white-space:nowrap}
+.ph-timeline th:first-child {min-width:145px;text-align:left;padding-left:12px}
+.ph-timeline td {text-align:center;padding:2px}
+.ph-court-cell {display:flex;align-items:center;gap:9px;text-align:left;min-width:140px;padding:5px}
+.ph-court-cell img {width:48px;height:36px;object-fit:cover;border-radius:6px}.ph-court-cell strong{display:block;color:#183b45;font-size:.85rem}.ph-court-cell small{display:block;color:#74868c;font-size:.7rem}
+.ph-slot {display:flex;min-width:44px;height:39px;align-items:center;justify-content:center;border-radius:9px;text-decoration:none;font-size:1rem;font-weight:900;transition:transform .12s,filter .12s}
+.ph-slot:hover {transform:translateY(-1px);filter:brightness(.97)}.ph-slot-free{background:#d9f8d1;color:#21883b}.ph-slot-booked{background:#ffd6d6;color:#d52e35}.ph-slot-maintenance{background:#ffedc2;color:#cb820c}
+.ph-schedule-legend {display:flex;flex-wrap:wrap;gap:14px;padding:13px 17px;border-top:1px solid #e5eded;font-size:.8rem;color:#536c73}.ph-legend-dot{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+/* Revenue report */
+.ph-report-filter {padding:13px 16px}.ph-report-grid {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.9fr);gap:14px;margin-bottom:14px}
+.ph-chart-card {border:1px solid #d7e3e4;border-radius:15px;background:#fff;box-shadow:0 6px 20px rgba(7,42,53,.06);padding:17px;min-width:0}
+.ph-chart-title {font-weight:850;color:#163e49;margin:0 0 12px}.ph-bar-chart {display:flex;align-items:flex-end;gap:9px;height:180px;padding:12px 5px 0;border-bottom:1px solid #dce7e7}
+.ph-bar-item {flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px}.ph-bar {width:min(28px,70%);min-height:4px;background:linear-gradient(180deg,#b9ef26,#35b85b);border-radius:7px 7px 2px 2px}.ph-bar-label{font-size:.68rem;color:#627980;white-space:nowrap}.ph-bar-value{font-size:.65rem;color:#1d6e48;font-weight:800;white-space:nowrap}
+.ph-donut-wrap{display:flex;align-items:center;gap:18px;min-height:180px}.ph-donut{width:148px;height:148px;flex:0 0 148px;border-radius:50%;background:conic-gradient(#7ee23d 0 72%,#9d60e9 72% 100%);position:relative}.ph-donut::after{content:"";position:absolute;inset:25px;background:#fff;border-radius:50%}.ph-donut-center{position:absolute;inset:0;display:grid;place-content:center;z-index:1;text-align:center;font-size:.72rem;font-weight:850;color:#163e49}.ph-donut-legend{display:grid;gap:12px;font-size:.82rem}.ph-donut-legend span{display:flex;align-items:center;gap:8px}.ph-donut-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.ph-report-lower {display:grid;grid-template-columns:1fr 1fr;gap:14px}.ph-section-title{padding:14px 17px;margin:0;font-size:1rem;font-weight:850;color:#153d48;border-bottom:1px solid #e3ecec}
+/* Inventory */
+.ph-inventory-grid {display:grid;grid-template-columns:minmax(310px,.95fr) minmax(0,1.05fr);gap:14px;align-items:start;margin-bottom:15px}
+.ph-inventory-card {border:1px solid #d6e3e4;border-radius:15px;background:#fff;box-shadow:0 6px 20px rgba(7,42,53,.06);overflow:hidden}
+.ph-inventory-card-head {padding:15px 18px;border-bottom:1px solid #e4ecec;font-weight:850;color:#173f49}
+.ph-inventory-card-body {padding:17px}.ph-inventory-total {display:flex;justify-content:flex-end;gap:15px;padding:12px 15px;margin-top:12px;border:1px solid #dce7e7;border-radius:9px;font-weight:800}.ph-inventory-total strong{color:#278c38;font-size:1.15rem}
+.ph-inventory-table th,.ph-inventory-table td {font-size:.82rem}
+@media(max-width:1199.98px){.ph-schedule-shell{grid-template-columns:1fr}.ph-inventory-grid{grid-template-columns:1fr}.ph-report-grid,.ph-report-lower{grid-template-columns:1fr}}
+@media(max-width:991.98px){body.app-private.app-role-admin .app-sidebar,body.app-private.app-role-staff .app-sidebar{width:min(300px,88vw)}body.app-private.app-role-admin .app-main-area,body.app-private.app-role-staff .app-main-area{margin-left:0}.ph-admin-topbar{display:none}body.app-private.app-role-admin .app-content,body.app-private.app-role-staff .app-content{padding:15px 13px 26px}}
+@media(max-width:575.98px){body.app-private.app-role-admin .page-heading,body.app-private.app-role-staff .page-heading{min-height:100px;padding:18px}.ph-topbar-date{font-size:.7rem}.ph-donut-wrap{flex-direction:column;align-items:flex-start}}
+
+/* Small sport pictograms in page titles, matching the reference without extra clutter */
+body[data-page="courts"] .page-heading h1::before {content:"▱";color:#c9f51a;font-size:1.45em;margin-right:15px;vertical-align:-.08em}
+body[data-page="schedule"] .page-heading h1::before {content:"▦";color:#c9f51a;font-size:1.35em;margin-right:15px;vertical-align:-.05em}
+body[data-page="reports"] .page-heading h1::before {content:"▥";color:#c9f51a;font-size:1.35em;margin-right:15px;vertical-align:-.05em}
+body[data-page="inventory"] .page-heading h1::before {content:"⬡";color:#c9f51a;font-size:1.35em;margin-right:15px;vertical-align:-.05em}

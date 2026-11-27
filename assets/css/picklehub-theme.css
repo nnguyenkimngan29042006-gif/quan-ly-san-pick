@@ -1,0 +1,1261 @@
+/* PickleHub login visual refresh — presentation only; authentication logic stays in PHP. */
+:root{--ph-navy:#092d63;--ph-blue:#0754b7;--ph-blue2:#1676e8;--ph-lime:#8bd51c;--ph-ink:#102d59;--ph-muted:#647895;--ph-line:#d8e3f2}
+html,body.auth-page{width:100%;height:100%;min-height:100%;margin:0;overflow:hidden}
+body.auth-page{font-family:Inter,"Segoe UI",Arial,sans-serif!important;color:var(--ph-ink);background:#dcecff url("../images/courts/pickleball-venue-3-courts.jpg") center center/cover no-repeat!important;position:relative}
+body.auth-page:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(232,243,255,.84) 0%,rgba(226,240,255,.66) 43%,rgba(4,38,83,.17) 100%),linear-gradient(0deg,rgba(5,37,82,.24),transparent 38%);z-index:0;pointer-events:none}
+body.auth-page:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 4% 6%,rgba(255,255,255,.8),transparent 30%),linear-gradient(135deg,rgba(255,255,255,.12),transparent 55%)}
+.auth-shell{position:relative;z-index:1;width:100%;height:100svh;min-height:560px;max-width:none;margin:0;padding:clamp(22px,4vw,68px) clamp(22px,5.5vw,92px);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(430px,.88fr);gap:clamp(28px,5vw,84px);align-items:center;box-sizing:border-box}
+.auth-story{height:100%;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;position:relative;padding:0;box-sizing:border-box;isolation:isolate}
+.auth-brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none!important;color:var(--ph-navy)!important;width:max-content;margin:0 0 clamp(55px,10vh,112px);position:relative;z-index:2}
+.auth-mark{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#a6e923,#70c914);box-shadow:0 8px 22px rgba(49,111,28,.2);color:#fff;flex:0 0 auto}
+.auth-mark svg{width:42px;height:42px}
+.auth-brand-word{font-size:clamp(28px,3vw,43px);font-weight:900;letter-spacing:-2px;line-height:.95;color:#073574}
+.auth-brand-word>span{color:#79cf18}.auth-brand-word small{display:block;font-size:12px;letter-spacing:1.3px;font-weight:800;color:#42678f;margin-top:9px}
+.auth-story-copy{max-width:760px;position:relative;z-index:2;margin:0 0 0 2px}
+.auth-story-copy:before{content:"";display:block;width:10px;height:10px;background:var(--ph-lime);border-radius:50%;margin-bottom:13px;box-shadow:0 0 0 6px rgba(139,213,28,.15)}
+.auth-story-copy h2{font-size:clamp(38px,4.15vw,68px)!important;line-height:1.06!important;letter-spacing:-2.6px!important;font-weight:900!important;color:#082f68!important;margin:0 0 18px!important;text-shadow:0 2px 16px rgba(255,255,255,.7)}
+.auth-story-copy h2 span{color:#77cf16!important;font-style:italic}
+.auth-story-copy>p{font-size:clamp(16px,1.35vw,22px)!important;line-height:1.5!important;font-weight:650!important;color:#123d77!important;margin:0!important;text-shadow:0 1px 10px rgba(255,255,255,.85)}
+.auth-feature-row{display:flex;gap:clamp(22px,4vw,66px);margin-top:clamp(38px,6vh,72px);max-width:650px}
+.auth-feature{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-width:110px;color:#fff;text-shadow:0 2px 8px rgba(0,28,65,.8)}
+.auth-feature-icon{width:66px;height:66px;border:2px solid rgba(255,255,255,.95);border-radius:50%;display:grid;place-items:center;background:rgba(8,47,104,.18);box-shadow:0 4px 18px rgba(0,35,80,.16)}
+.auth-feature-icon svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.auth-feature b{font-size:15px;line-height:1.25;font-weight:800}
+.auth-court-photo{display:none!important}
+.auth-story-footer{position:absolute;left:0;bottom:4px;display:flex;align-items:center;gap:18px;color:#164a87;font-size:12px;font-weight:900;letter-spacing:2px;z-index:2}
+.auth-story-footer i{width:8px;height:8px;border-radius:50%;background:var(--ph-lime)}
+.auth-sport-decor{position:absolute;left:-16px;bottom:30px;width:min(340px,40%);height:150px;z-index:1;pointer-events:none;opacity:.94;filter:drop-shadow(0 14px 12px rgba(0,28,65,.28))}
+.auth-paddles{width:100%;height:100%;overflow:visible}.auth-ball{position:absolute;width:62px;height:62px;right:-4px;bottom:-3px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#e8ff75,#a4e51c 55%,#69b60e);box-shadow:inset -8px -10px 0 rgba(34,99,11,.12),0 10px 18px rgba(0,28,65,.24)}
+.auth-ball:before{content:"";position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle at 25% 25%,#173d6d 0 4px,transparent 5px),radial-gradient(circle at 72% 27%,#173d6d 0 4px,transparent 5px),radial-gradient(circle at 50% 70%,#173d6d 0 4px,transparent 5px),radial-gradient(circle at 20% 75%,#173d6d 0 3px,transparent 4px)}
+.auth-panel{position:relative;width:100%;max-width:590px;justify-self:end;max-height:calc(100svh - 44px);overflow:auto;scrollbar-width:none;border:1px solid rgba(255,255,255,.92);border-radius:34px;background:rgba(255,255,255,.96);box-shadow:0 24px 70px rgba(4,34,78,.28),0 2px 8px rgba(12,56,111,.08);padding:clamp(28px,3.3vw,48px) clamp(28px,3.4vw,54px) 28px;box-sizing:border-box}
+.auth-panel::-webkit-scrollbar{display:none}
+.auth-panel:before,.auth-panel:after{content:"";position:absolute;width:112px;height:30px;background:repeating-linear-gradient(135deg,#82d719 0 13px,#fff 13px 24px,#0b4a9c 24px 37px,#fff 37px 48px);z-index:0}
+.auth-panel:before{top:0;left:0;border-radius:30px 0 0 0;clip-path:polygon(0 0,100% 0,0 100%)}
+.auth-panel:after{right:0;bottom:0;border-radius:0 0 30px 0;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.auth-back{position:absolute;top:17px;left:24px;color:#38638e!important;text-decoration:none!important;font-size:12px;font-weight:700;opacity:0;pointer-events:none}
+.auth-panel-content{position:relative;z-index:1;max-width:100%;margin:0 auto}
+.auth-racket-mark{height:80px;display:flex;align-items:center;justify-content:center;position:relative;margin:0 auto 4px}
+.auth-racket-mark svg{width:116px;height:74px;filter:drop-shadow(0 3px 2px rgba(7,44,95,.12))}
+.auth-racket-mark>span{position:absolute;top:0;left:calc(50% - 11px);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#8bd51c;color:#fff;font-size:11px;border:2px solid white;z-index:2}
+.auth-heading{text-align:center;margin:0 0 26px}
+.auth-overline{display:block;color:#67b910;font-size:11px;font-weight:900;letter-spacing:2px;margin-bottom:10px}
+.auth-heading h1{font-size:clamp(30px,2.5vw,39px)!important;line-height:1.1!important;letter-spacing:-1.1px!important;color:#092e65!important;font-weight:900!important;margin:0 0 8px!important}
+.auth-heading p{font-size:15px;color:#375477;margin:0;line-height:1.4}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#eaf1ff;border-radius:40px;padding:5px;margin:0 0 25px}
+.auth-tabs a{height:48px;display:flex;align-items:center;justify-content:center;border-radius:32px;text-decoration:none!important;color:#0753b1!important;font-weight:800;font-size:15px;transition:none!important}
+.auth-tabs a.is-active{background:linear-gradient(100deg,#082f6b,#075bbd);color:#fff!important;box-shadow:0 5px 12px rgba(5,62,139,.2)}
+.auth-form{display:grid;gap:18px}
+.auth-field{margin:0!important}
+.auth-field label{display:block;color:#0c2f62;font-size:14px;font-weight:800;margin:0 0 8px}
+.auth-input-wrap{height:52px;display:flex;align-items:center;gap:12px;border:1.5px solid #d5e0ef;border-radius:30px;background:#fff;padding:0 17px;box-shadow:inset 0 1px 2px rgba(9,44,91,.025);transition:none!important}
+.auth-input-wrap:focus-within{border-color:#4c91e9;box-shadow:0 0 0 3px rgba(38,119,220,.1)}
+.auth-input-icon{position:static;top:auto;left:auto;pointer-events:none;width:19px;height:19px;flex:0 0 auto;stroke:#123d78;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.auth-input-wrap input{width:100%;min-width:0;height:100%;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:#14345f!important;font:500 15px Inter,"Segoe UI",Arial,sans-serif!important;padding:0!important}
+.auth-input-wrap input::placeholder{color:#9aaac0;opacity:1}
+.auth-password-toggle{border:0;background:transparent;color:#0755b6;font-size:13px;font-weight:700;padding:5px;cursor:pointer;white-space:nowrap}
+.auth-submit{width:100%;height:54px;margin:4px 0 0;border:0!important;border-radius:30px!important;background:linear-gradient(100deg,#082f6d,#0759b9)!important;color:#fff!important;font-size:16px!important;font-weight:850!important;box-shadow:0 8px 17px rgba(4,56,127,.2)!important;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;transition:none!important}
+.auth-submit span{font-size:20px}
+.auth-submit:hover,.auth-submit:focus{filter:brightness(1.04);transform:none!important}
+.auth-register{text-align:center;margin:18px 0 0;color:#73839a;font-size:13px}
+.auth-register a{color:#0755b6!important;font-weight:850;text-decoration:none!important;margin-left:5px}
+.auth-login-divider{display:flex;align-items:center;gap:14px;margin:22px 0 16px;color:#60748f;font-size:12px;white-space:nowrap}
+.auth-login-divider:before,.auth-login-divider:after{content:"";height:1px;background:#dce5f1;flex:1}
+.auth-login-hint{margin:0 auto;color:#71839c;font-size:12px;line-height:1.55;text-align:center;max-width:390px}
+.auth-message{font-size:13px;border-radius:12px;margin:0 0 14px;padding:10px 13px}
+.auth-message--error{background:#fff0f0;border:1px solid #ffd0d0;color:#a32323}
+.auth-copyright{position:relative;z-index:1;text-align:center;color:#8191a7;font-size:12px;margin:22px 0 0}
+@media(max-width:1050px){.auth-shell{grid-template-columns:minmax(0,1fr) minmax(390px,.9fr);gap:24px;padding:24px}.auth-brand{margin-bottom:8vh}.auth-story-copy h2{font-size:clamp(34px,4vw,52px)!important}.auth-feature-row{gap:16px}.auth-feature{min-width:90px}.auth-feature-icon{width:56px;height:56px}.auth-panel{padding:30px 28px 24px}}
+@media(max-width:760px){html,body.auth-page{height:auto;min-height:100%;overflow:auto}body.auth-page{background-position:center;background-attachment:fixed}.auth-shell{height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:22px 16px}.auth-story{height:auto;min-height:0;width:100%;align-items:center;text-align:center}.auth-brand{margin:0 0 18px}.auth-mark{width:48px;height:48px}.auth-brand-word{font-size:30px}.auth-brand-word small{font-size:10px}.auth-story-copy{margin:0 auto}.auth-story-copy:before{margin:0 auto 10px}.auth-story-copy h2{font-size:clamp(30px,8vw,44px)!important;letter-spacing:-1.4px!important;margin-bottom:9px!important}.auth-story-copy>p{font-size:14px!important}.auth-feature-row{margin-top:18px;gap:12px;justify-content:center}.auth-feature{min-width:82px;gap:5px}.auth-feature-icon{width:42px;height:42px}.auth-feature-icon svg{width:22px;height:22px}.auth-feature b{font-size:11px}.auth-story-footer,.auth-sport-decor{display:none}.auth-panel{justify-self:auto;width:min(100%,510px);max-width:510px;max-height:none;margin:0 auto;padding:26px 22px 22px;border-radius:26px}.auth-racket-mark{height:56px}.auth-racket-mark svg{height:55px}.auth-heading{margin-bottom:18px}.auth-heading h1{font-size:29px!important}.auth-heading p{font-size:13px}.auth-tabs{margin-bottom:18px}.auth-tabs a{height:42px;font-size:13px}.auth-form{gap:14px}.auth-input-wrap{height:48px}.auth-submit{height:49px}.auth-copyright{margin-top:14px}}
+@media(max-height:700px) and (min-width:761px){.auth-shell{padding-top:16px;padding-bottom:16px}.auth-brand{margin-bottom:5vh}.auth-story-copy h2{font-size:clamp(34px,3.6vw,54px)!important}.auth-feature-row{margin-top:26px}.auth-panel{padding-top:22px;padding-bottom:18px}.auth-racket-mark{height:55px}.auth-heading{margin-bottom:16px}.auth-tabs{margin-bottom:16px}.auth-form{gap:12px}.auth-input-wrap{height:46px}.auth-submit{height:48px}.auth-copyright{margin-top:12px}}
+
+
+/* Final sample-match refinements: sports details stay behind the login content. */
+.auth-story { z-index: 1; }
+.auth-panel { z-index: 2; }
+.auth-shell::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    left: 0;
+    width: clamp(92px, 13vw, 150px);
+    height: clamp(92px, 15vw, 150px);
+    background: url("../images/dots.png") left top / contain no-repeat;
+    opacity: .78;
+    pointer-events: none;
+}
+.auth-shell::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: clamp(-25px, -2vw, -10px);
+    right: clamp(-22px, -1.5vw, -8px);
+    width: clamp(76px, 9vw, 116px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: #a8e91d;
+    background-image:
+      radial-gradient(circle at 27% 24%, #17457d 0 5px, transparent 5.8px),
+      radial-gradient(circle at 65% 18%, #17457d 0 5px, transparent 5.8px),
+      radial-gradient(circle at 78% 48%, #17457d 0 5px, transparent 5.8px),
+      radial-gradient(circle at 47% 53%, #17457d 0 5px, transparent 5.8px),
+      radial-gradient(circle at 25% 72%, #17457d 0 5px, transparent 5.8px),
+      radial-gradient(circle at 65% 82%, #17457d 0 5px, transparent 5.8px);
+    box-shadow: inset -9px -10px 0 rgba(42, 104, 0, .13), 0 12px 24px rgba(8, 48, 100, .17);
+    pointer-events: none;
+}
+.auth-sport-decor {
+    left: -7px;
+    bottom: 22px;
+    width: min(390px, 66%);
+    height: 178px;
+    z-index: 1;
+}
+.auth-story-copy { z-index: 2; }
+.auth-story-footer { z-index: 2; }
+.auth-brand { z-index: 3; }
+.auth-panel-content { z-index: 3; }
+.auth-panel:before, .auth-panel:after { z-index: 2; }
+.auth-feature { text-shadow: 0 2px 8px rgba(0, 28, 65, .9); }
+.auth-feature-icon { background: rgba(7, 47, 105, .25); }
+@media (max-width: 760px) {
+    .auth-shell::after { width: 68px; top: 8px; right: 4px; }
+    .auth-shell::before { width: 88px; height: 88px; }
+    .auth-sport-decor { display: none; }
+}
+
+
+/* ==========================================================
+   PickleHub final login correction
+   - Show the real court photograph behind the hero
+   - Remove the inherited dark-green block from sport.css
+   - Keep all decorative art behind readable content
+   - Fit the login card inside the viewport
+   ========================================================== */
+html, body.auth-page {
+    width: 100%;
+    min-height: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+body.auth-page {
+    background: #dcecff url("../images/courts/pickleball-venue-3-courts.jpg") center 56% / cover no-repeat !important;
+}
+body.auth-page::before {
+    background:
+        linear-gradient(90deg,
+            rgba(239, 247, 255, .76) 0%,
+            rgba(231, 243, 255, .61) 43%,
+            rgba(8, 43, 91, .16) 100%),
+        linear-gradient(0deg, rgba(7, 39, 83, .16), transparent 42%) !important;
+}
+body.auth-page::after {
+    background: radial-gradient(circle at 4% 6%, rgba(255,255,255,.56), transparent 30%) !important;
+}
+.auth-shell {
+    min-height: 0;
+    height: 100svh;
+    padding: clamp(22px, 3.2vh, 38px) clamp(22px, 5.3vw, 88px);
+    grid-template-columns: minmax(0, 1.12fr) minmax(430px, .88fr);
+    gap: clamp(24px, 4vw, 68px);
+    align-items: center;
+}
+.auth-story {
+    height: 100%;
+    min-height: 0;
+    overflow: visible;
+    padding: 0 !important;
+    background: transparent !important;
+    color: var(--ph-ink);
+}
+.auth-story::after {
+    display: none !important;
+}
+.auth-brand {
+    margin-bottom: clamp(44px, 8vh, 82px);
+}
+.auth-brand-logo {
+    display: block;
+    width: clamp(190px, 22vw, 285px);
+    height: auto;
+    max-height: 72px;
+    object-fit: contain;
+    object-position: left center;
+}
+.auth-mark,
+.auth-brand-word {
+    display: none !important;
+}
+.auth-story-copy {
+    z-index: 4 !important;
+    max-width: 760px;
+    margin-left: 2px;
+}
+.auth-story-copy::before {
+    display: none !important;
+}
+.auth-story-copy h2 {
+    color: #0a326d !important;
+    text-shadow: none !important;
+    font-size: clamp(38px, 4.1vw, 66px) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -2.1px !important;
+    margin-bottom: 15px !important;
+}
+.auth-story-copy h2 span {
+    color: #76c914 !important;
+}
+.auth-story-copy > p {
+    color: #153f78 !important;
+    text-shadow: none !important;
+    font-size: clamp(16px, 1.35vw, 21px) !important;
+    font-weight: 700 !important;
+}
+.auth-feature-row {
+    position: relative;
+    z-index: 5;
+    gap: clamp(18px, 3.5vw, 54px);
+    margin-top: clamp(30px, 5vh, 54px);
+}
+.auth-feature {
+    min-width: 104px;
+    color: #fff;
+    text-shadow: 0 2px 5px rgba(3, 29, 66, .95);
+}
+.auth-feature-icon {
+    background: rgba(5, 48, 108, .52);
+    border-color: rgba(255,255,255,.98);
+    box-shadow: 0 5px 16px rgba(0, 30, 75, .22);
+}
+.auth-feature b {
+    color: #fff;
+    font-size: 14px;
+    text-shadow: 0 2px 5px rgba(0, 28, 65, .95);
+}
+.auth-sport-decor {
+    z-index: 1 !important;
+    left: 0 !important;
+    bottom: 22px !important;
+    width: min(285px, 43%) !important;
+    height: 132px !important;
+    opacity: .88 !important;
+    filter: drop-shadow(0 8px 9px rgba(0,28,65,.18)) !important;
+}
+.auth-story-footer {
+    z-index: 4 !important;
+    color: #164a87 !important;
+    bottom: 3px !important;
+}
+.auth-panel {
+    align-self: center;
+    width: 100%;
+    max-width: 590px;
+    max-height: calc(100svh - 44px);
+    overflow-y: auto;
+    padding: 25px clamp(28px, 3vw, 44px) 20px;
+    border-radius: 32px;
+}
+.auth-racket-mark {
+    height: 62px;
+    margin-bottom: 2px;
+}
+.auth-racket-mark svg {
+    width: 108px;
+    height: 66px;
+}
+.auth-heading {
+    margin-bottom: 17px;
+}
+.auth-heading h1 {
+    font-size: clamp(29px, 2.3vw, 36px) !important;
+}
+.auth-tabs {
+    margin-bottom: 19px;
+}
+.auth-tabs a {
+    height: 43px;
+}
+.auth-form {
+    gap: 14px;
+}
+.auth-field label {
+    margin-bottom: 6px;
+}
+.auth-input-wrap {
+    height: 47px;
+}
+.auth-submit {
+    height: 50px;
+    margin-top: 2px;
+}
+.auth-register {
+    margin-top: 13px;
+}
+.auth-login-divider {
+    margin: 15px 0 10px;
+}
+.auth-login-hint {
+    font-size: 11px;
+}
+.auth-copyright {
+    margin-top: 10px;
+}
+@media (max-height: 760px) and (min-width: 761px) {
+    .auth-shell {
+        padding-top: 14px;
+        padding-bottom: 14px;
+    }
+    .auth-brand {
+        margin-bottom: 4vh;
+    }
+    .auth-story-copy h2 {
+        font-size: clamp(34px, 3.5vw, 52px) !important;
+    }
+    .auth-feature-row {
+        margin-top: 22px;
+    }
+    .auth-sport-decor {
+        width: 230px !important;
+        height: 108px !important;
+    }
+    .auth-panel {
+        padding-top: 18px;
+        padding-bottom: 15px;
+    }
+    .auth-racket-mark {
+        height: 48px;
+    }
+    .auth-heading {
+        margin-bottom: 12px;
+    }
+    .auth-tabs {
+        margin-bottom: 13px;
+    }
+    .auth-form {
+        gap: 10px;
+    }
+    .auth-input-wrap {
+        height: 43px;
+    }
+    .auth-submit {
+        height: 46px;
+    }
+}
+@media (max-width: 760px) {
+    html, body.auth-page {
+        height: auto;
+        min-height: 100%;
+        overflow: auto;
+    }
+    body.auth-page {
+        background-attachment: fixed !important;
+        background-position: center center !important;
+    }
+    .auth-shell {
+        height: auto;
+        min-height: 100svh;
+        padding: 22px 16px;
+        gap: 20px;
+    }
+    .auth-story {
+        min-height: 0;
+    }
+    .auth-brand {
+        margin: 0 0 16px;
+    }
+    .auth-brand-logo {
+        width: min(220px, 65vw);
+        max-height: 58px;
+        object-position: center;
+    }
+    .auth-feature-row {
+        margin-top: 18px;
+    }
+    .auth-panel {
+        max-height: none;
+        overflow: visible;
+        padding: 23px 20px 20px;
+    }
+    .auth-copyright {
+        margin-top: 10px;
+    }
+}
+
+/* FINAL OVERRIDE — remove the old green-card layout from sport.css */
+html, body.auth-page {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+body.auth-page {
+    display: block !important;
+    place-items: unset !important;
+    position: relative !important;
+    isolation: isolate !important;
+    background: #dcecff url("../images/courts/pickleball-venue-3-courts.jpg") center 55% / cover no-repeat fixed !important;
+}
+body.auth-page::before {
+    content: "" !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    background:
+      linear-gradient(180deg, rgba(241,248,255,.42) 0%, rgba(241,248,255,.12) 38%, rgba(4,34,76,.44) 100%),
+      linear-gradient(90deg, rgba(235,245,255,.68) 0%, rgba(231,243,255,.38) 43%, rgba(4,35,80,.14) 100%) !important;
+    border: 0 !important;
+}
+body.auth-page::after {
+    content: "" !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    background: radial-gradient(circle at 4% 5%, rgba(255,255,255,.45), transparent 28%) !important;
+}
+.auth-shell {
+    position: relative !important;
+    z-index: 1 !important;
+    display: grid !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100svh !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: clamp(24px, 4vh, 44px) clamp(28px, 5.4vw, 96px) !important;
+    grid-template-columns: minmax(0, 1.12fr) minmax(430px, .88fr) !important;
+    gap: clamp(28px, 5vw, 86px) !important;
+    align-items: center !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+.auth-story {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #092f68 !important;
+}
+.auth-story::after { display: none !important; }
+.auth-brand { margin: 0 0 clamp(44px, 8vh, 82px) !important; }
+.auth-brand-logo { width: clamp(190px, 22vw, 285px) !important; max-height: 72px !important; }
+.auth-story-copy { max-width: 760px !important; margin: 0 0 0 2px !important; }
+.auth-story-copy h2 {
+    color: #092f68 !important;
+    text-shadow: none !important;
+    filter: none !important;
+}
+.auth-story-copy > p { color: #123d77 !important; text-shadow: none !important; }
+.auth-feature-row { position: relative !important; z-index: 5 !important; }
+.auth-feature {
+    color: #fff !important;
+    text-shadow: 0 1px 3px rgba(0,24,60,.72) !important;
+    filter: none !important;
+}
+.auth-feature-icon {
+    background: rgba(7,47,105,.16) !important;
+    border: 2px solid rgba(255,255,255,.98) !important;
+    box-shadow: none !important;
+}
+.auth-feature b { color: #fff !important; text-shadow: 0 1px 3px rgba(0,24,60,.82) !important; }
+.auth-sport-decor {
+    left: 0 !important;
+    bottom: 10px !important;
+    width: min(250px, 38%) !important;
+    height: 125px !important;
+    opacity: .98 !important;
+    z-index: 1 !important;
+}
+.auth-story-footer { bottom: 0 !important; }
+.auth-panel {
+    position: relative !important;
+    z-index: 3 !important;
+    align-self: center !important;
+    justify-self: end !important;
+    width: 100% !important;
+    max-width: 590px !important;
+    max-height: calc(100svh - 40px) !important;
+    overflow-y: auto !important;
+    background: rgba(255,255,255,.97) !important;
+}
+.auth-panel-content { position: relative !important; z-index: 4 !important; }
+@media (max-width: 1050px) and (min-width: 761px) {
+    .auth-shell { grid-template-columns: minmax(0, 1fr) minmax(390px, .92fr) !important; gap: 24px !important; padding-inline: 28px !important; }
+    .auth-story-copy h2 { font-size: clamp(34px, 4vw, 52px) !important; }
+}
+@media (max-width: 760px) {
+    html, body.auth-page { height: auto !important; min-height: 100% !important; overflow: auto !important; }
+    .auth-shell { height: auto !important; min-height: 100svh !important; display: flex !important; flex-direction: column !important; padding: 22px 16px !important; gap: 20px !important; }
+    .auth-story { height: auto !important; align-items: center !important; text-align: center !important; }
+    .auth-sport-decor, .auth-story-footer { display: none !important; }
+    .auth-panel { justify-self: auto !important; width: min(100%, 510px) !important; max-height: none !important; overflow: visible !important; }
+}
+
+
+/* ==========================================================
+   PICKLEHUB — MATCH THE APPROVED REFERENCE IMAGE
+   The reference artwork supplies the decorative layout.
+   Real HTML inputs and submit button remain interactive.
+   ========================================================== */
+@media (min-width: 761px) {
+  html, body.auth-page {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  body.auth-page {
+    position: relative !important;
+    background: #dcecff url('../images/picklehub-login-reference.png?v=2') center center / 100% 100% no-repeat !important;
+    font-family: Inter, 'Segoe UI', Arial, sans-serif !important;
+  }
+  body.auth-page::before,
+  body.auth-page::after { display: none !important; content: none !important; }
+
+  /* The full composition (logo, headline, court, icons and card frame)
+     is already part of the reference artwork. */
+  .auth-shell {
+    display: block !important;
+    position: relative !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .auth-story { display: none !important; }
+  .auth-panel {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .auth-panel::before, .auth-panel::after { display: none !important; }
+  .auth-panel-content { display: block !important; position: static !important; max-width: none !important; margin: 0 !important; }
+  .auth-back, .auth-racket-mark, .auth-heading, .auth-login-divider,
+  .auth-register, .auth-login-hint, .auth-copyright { display: none !important; }
+
+  /* Invisible click targets sit exactly over the tab labels in the artwork. */
+  .auth-tabs {
+    display: grid !important;
+    position: fixed !important;
+    z-index: 30 !important;
+    left: 60.45vw !important;
+    top: 36.0vh !important;
+    width: 30.05vw !important;
+    height: 5.75vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    grid-template-columns: 1fr 1fr !important;
+    background: transparent !important;
+    border-radius: 40px !important;
+  }
+  .auth-tabs a, .auth-tabs a.is-active {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+    color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-size: 0 !important;
+    text-indent: -9999px !important;
+  }
+
+  /* Real login fields over the pictured input controls. */
+  .auth-form {
+    display: block !important;
+    position: fixed !important;
+    z-index: 40 !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    pointer-events: none !important;
+  }
+  .auth-field {
+    position: absolute !important;
+    left: 60.45vw !important;
+    width: 30.05vw !important;
+    height: 4.9vh !important;
+    margin: 0 !important;
+    pointer-events: auto !important;
+  }
+  .auth-field:nth-of-type(1) { top: 47.65vh !important; }
+  .auth-field:nth-of-type(2) { top: 58.0vh !important; }
+  .auth-field label { display: none !important; }
+  .auth-input-wrap {
+    display: flex !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 0 16px 0 40px !important;
+    gap: 0 !important;
+    border: 0 !important;
+    border-radius: 40px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .auth-input-wrap:focus-within { border: 0 !important; box-shadow: none !important; }
+  .auth-input-icon { display: none !important; }
+  .auth-input-wrap input {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    background: transparent !important;
+    color: #18365c !important;
+    font: 500 clamp(11px, .95vw, 16px) 'Segoe UI', Arial, sans-serif !important;
+    box-shadow: none !important;
+  }
+  .auth-input-wrap input::placeholder { color: transparent !important; }
+  .auth-password-toggle { display: none !important; }
+  .auth-submit {
+    position: absolute !important;
+    left: 60.45vw !important;
+    top: 64.65vh !important;
+    width: 30.05vw !important;
+    height: 5.45vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 40px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: transparent !important;
+    font-size: 0 !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+  }
+  .auth-submit span { display: none !important; }
+  .auth-message {
+    position: fixed !important;
+    z-index: 60 !important;
+    left: 60.45vw !important;
+    top: 43.2vh !important;
+    width: 30vw !important;
+    box-sizing: border-box !important;
+    font-size: 12px !important;
+  }
+}
+
+/* On phones/tablets, retain the accessible live form layout rather than
+   shrinking the desktop artwork and making the fields impossible to use. */
+@media (max-width: 760px) {
+  body.auth-page {
+    background: linear-gradient(145deg, #e8f2ff, #f4f0ff) !important;
+  }
+  body.auth-page::before, body.auth-page::after { display: none !important; }
+  .auth-story { display: flex !important; }
+  .auth-panel { display: block !important; }
+  .auth-panel-content { display: block !important; }
+  .auth-racket-mark { display: flex !important; }
+  .auth-heading { display: block !important; }
+  .auth-tabs { display: grid !important; }
+  .auth-form { display: grid !important; position: static !important; inset: auto !important; width: auto !important; height: auto !important; pointer-events: auto !important; }
+  .auth-field { position: static !important; width: auto !important; height: auto !important; pointer-events: auto !important; }
+  .auth-register, .auth-login-divider, .auth-login-hint, .auth-copyright { display: block !important; }
+  .auth-field label { display: block !important; }
+  .auth-input-wrap { height: 48px !important; padding: 0 16px !important; border: 1px solid #d5e0ef !important; background: #fff !important; }
+  .auth-input-icon { display: block !important; }
+  .auth-input-wrap input::placeholder { color: #9aaac0 !important; }
+  .auth-password-toggle { display: inline-block !important; }
+  .auth-submit { position: static !important; width: 100% !important; height: 49px !important; color: #fff !important; font-size: 15px !important; background: linear-gradient(100deg,#082f6d,#0759b9) !important; }
+  .auth-submit span { display: inline !important; }
+}
+
+
+/* PickleHub: clickable forgot-password target aligned with the reference artwork. */
+.auth-forgot {
+    display: none;
+}
+@media (min-width: 761px) {
+    .auth-forgot {
+        display: block !important;
+        position: fixed !important;
+        z-index: 80 !important;
+        left: 69.5vw !important;
+        top: 82.0vh !important;
+        width: 12.5vw !important;
+        height: 4.4vh !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        color: transparent !important;
+        font-size: 0 !important;
+        line-height: 0 !important;
+        text-decoration: none !important;
+        background: transparent !important;
+        cursor: pointer !important;
+        border-radius: 8px !important;
+    }
+    .auth-forgot span { display: none !important; }
+    .auth-forgot:focus-visible {
+        outline: 2px solid #0759b9 !important;
+        outline-offset: 2px !important;
+    }
+}
+@media (max-width: 760px) {
+    .auth-forgot {
+        display: block !important;
+        width: max-content !important;
+        margin: 18px auto 0 !important;
+        padding: 8px 12px !important;
+        color: #0755b6 !important;
+        font-size: 14px !important;
+        line-height: 1.4 !important;
+        font-weight: 750 !important;
+        text-decoration: none !important;
+        text-align: center !important;
+        border-radius: 8px !important;
+    }
+    .auth-forgot:hover { text-decoration: underline !important; }
+}
+
+
+/* FIX 2026-11-27: align live fields with the clean login artwork.
+   The old artwork had placeholder text baked into the PNG, which made
+   entered text look doubled. The PNG has been cleaned and placeholders
+   are now rendered by the real HTML inputs. */
+@media (min-width: 761px) {
+  .auth-tabs {
+    left: 60.45vw !important;
+    top: 37.7vh !important;
+    width: 30.05vw !important;
+    height: 6.0vh !important;
+  }
+
+  .auth-field:nth-of-type(1) {
+    top: 50.0vh !important;
+    height: 5.15vh !important;
+  }
+  .auth-field:nth-of-type(2) {
+    top: 60.8vh !important;
+    height: 5.15vh !important;
+  }
+
+  .auth-input-wrap {
+    position: relative !important;
+    padding: 0 12px 0 40px !important;
+  }
+  .auth-input-wrap input {
+    box-sizing: border-box !important;
+    padding: 0 8px 0 10px !important;
+    color: #18365c !important;
+    font-size: clamp(12px, .95vw, 16px) !important;
+    line-height: 1.2 !important;
+  }
+  .auth-input-wrap input::placeholder {
+    color: #9aaac0 !important;
+    opacity: 1 !important;
+  }
+
+  /* The eye artwork remains visible; this transparent button makes it clickable. */
+  .auth-password-toggle {
+    display: block !important;
+    position: absolute !important;
+    z-index: 5 !important;
+    right: 5px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 38px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: transparent !important;
+    font-size: 0 !important;
+    cursor: pointer !important;
+  }
+
+  .auth-submit {
+    left: 60.45vw !important;
+    top: 67.85vh !important;
+    width: 30.05vw !important;
+    height: 5.8vh !important;
+  }
+
+  .auth-forgot {
+    left: 72.0vw !important;
+    top: 87.0vh !important;
+    width: 10.5vw !important;
+    height: 4.2vh !important;
+  }
+}
+
+
+/* ==========================================================
+   PICKLEHUB FINAL LAYOUT REPAIR
+   Fix: remove fixed viewport overlays that caused the error
+   alert, username, password and submit button to overlap.
+   All controls now participate in normal document flow.
+   ========================================================== */
+html, body.auth-page {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100% !important;
+    margin: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+body.auth-page {
+    position: relative !important;
+    background: #eaf3ff url('../images/courts/pickleball-venue-3-courts.jpg') center center / cover fixed no-repeat !important;
+}
+body.auth-page::before,
+body.auth-page::after {
+    display: block !important;
+    content: "" !important;
+    pointer-events: none !important;
+}
+.auth-shell {
+    display: grid !important;
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100svh !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    padding: clamp(20px, 4vw, 64px) clamp(16px, 5vw, 76px) !important;
+    grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr) !important;
+    gap: clamp(22px, 4vw, 64px) !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+}
+.auth-story {
+    display: flex !important;
+    position: relative !important;
+    height: auto !important;
+    min-height: 560px !important;
+    width: auto !important;
+}
+.auth-panel {
+    display: block !important;
+    position: relative !important;
+    inset: auto !important;
+    justify-self: end !important;
+    align-self: center !important;
+    width: 100% !important;
+    max-width: 590px !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: clamp(26px, 3vw, 44px) clamp(22px, 3vw, 48px) 28px !important;
+    overflow: visible !important;
+    border: 1px solid rgba(255,255,255,.95) !important;
+    border-radius: 30px !important;
+    background: rgba(255,255,255,.97) !important;
+    box-shadow: 0 20px 60px rgba(4,34,78,.22) !important;
+    box-sizing: border-box !important;
+}
+.auth-panel-content {
+    display: block !important;
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+}
+.auth-back {
+    position: absolute !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+.auth-racket-mark,
+.auth-heading,
+.auth-register {
+    display: flex !important;
+}
+.auth-heading { display: block !important; }
+.auth-tabs {
+    display: grid !important;
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 0 20px !important;
+    padding: 5px !important;
+    grid-template-columns: 1fr 1fr !important;
+    background: #eaf1ff !important;
+}
+.auth-tabs a,
+.auth-tabs a.is-active {
+    display: flex !important;
+    width: auto !important;
+    height: 46px !important;
+    padding: 0 10px !important;
+    color: #0753b1 !important;
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+    text-indent: 0 !important;
+    background: transparent !important;
+}
+.auth-tabs a.is-active {
+    color: #fff !important;
+    background: linear-gradient(100deg,#082f6b,#075bbd) !important;
+}
+.auth-message {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    margin: 0 0 16px !important;
+    padding: 11px 14px !important;
+    box-sizing: border-box !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+}
+.auth-form {
+    display: grid !important;
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 16px !important;
+    pointer-events: auto !important;
+}
+.auth-field,
+.auth-field:nth-of-type(1),
+.auth-field:nth-of-type(2) {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    pointer-events: auto !important;
+}
+.auth-field label {
+    display: block !important;
+    margin: 0 0 7px !important;
+    color: #0c2f62 !important;
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+}
+.auth-input-wrap,
+.auth-input-wrap:focus-within {
+    display: flex !important;
+    position: relative !important;
+    width: 100% !important;
+    height: 50px !important;
+    min-height: 50px !important;
+    padding: 0 14px !important;
+    gap: 10px !important;
+    border: 1px solid #d5e0ef !important;
+    border-radius: 28px !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+.auth-input-icon { display: block !important; flex: 0 0 19px !important; }
+.auth-input-wrap input {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    background: transparent !important;
+    color: #18365c !important;
+    font: 500 15px/1.2 'Segoe UI', Arial, sans-serif !important;
+    text-indent: 0 !important;
+    box-shadow: none !important;
+}
+.auth-input-wrap input::placeholder {
+    color: #9aaac0 !important;
+    opacity: 1 !important;
+}
+.auth-password-toggle {
+    display: inline-flex !important;
+    position: static !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 38px !important;
+    height: 38px !important;
+    margin: 0 !important;
+    padding: 4px 6px !important;
+    color: #0755b6 !important;
+    background: transparent !important;
+    border: 0 !important;
+    font-size: 13px !important;
+    line-height: 1 !important;
+    text-indent: 0 !important;
+    cursor: pointer !important;
+}
+.auth-submit {
+    display: flex !important;
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: 52px !important;
+    margin: 2px 0 0 !important;
+    padding: 0 16px !important;
+    border: 0 !important;
+    border-radius: 30px !important;
+    color: #fff !important;
+    background: linear-gradient(100deg,#082f6d,#0759b9) !important;
+    font-size: 15px !important;
+    line-height: 1.2 !important;
+    text-indent: 0 !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+}
+.auth-submit span { display: inline !important; font-size: 18px !important; }
+.auth-register {
+    display: block !important;
+    position: static !important;
+    margin: 16px 0 0 !important;
+    text-align: center !important;
+    font-size: 13px !important;
+}
+.auth-login-divider,
+.auth-login-hint { display: none !important; }
+.auth-forgot {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: max-content !important;
+    height: auto !important;
+    max-width: 100% !important;
+    margin: 14px auto 0 !important;
+    padding: 8px 12px !important;
+    overflow: visible !important;
+    color: #0755b6 !important;
+    background: transparent !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    font-weight: 750 !important;
+    text-indent: 0 !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+}
+.auth-forgot span { display: inline !important; font-size: 12px !important; }
+.auth-copyright {
+    display: block !important;
+    position: static !important;
+    margin: 14px 0 0 !important;
+    text-align: center !important;
+}
+@media (max-width: 900px) {
+    .auth-shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+        justify-items: center !important;
+        gap: 22px !important;
+        padding: 24px 16px !important;
+    }
+    .auth-story {
+        min-height: 0 !important;
+        width: min(100%, 620px) !important;
+        align-items: center !important;
+        text-align: center !important;
+    }
+    .auth-brand { margin: 0 0 18px !important; }
+    .auth-story-copy:before { margin-left: auto !important; margin-right: auto !important; }
+    .auth-feature-row { justify-content: center !important; }
+    .auth-sport-decor, .auth-story-footer { display: none !important; }
+    .auth-panel {
+        justify-self: center !important;
+        width: min(100%, 510px) !important;
+        max-width: 510px !important;
+        padding: 26px 22px 22px !important;
+    }
+}
+
+
+/* =========================================================
+   PICKLEHUB FINAL VIEWPORT FIX
+   Preserve the existing visual design; only prevent page
+   scrolling and keep the login composition inside the screen.
+   ========================================================= */
+@media (min-width: 761px) {
+    html,
+    body.auth-page {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        overscroll-behavior: none !important;
+    }
+
+    body.auth-page {
+        min-height: 0 !important;
+    }
+
+    .auth-shell {
+        width: 100% !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        min-height: 0 !important;
+        max-height: 100vh !important;
+        max-height: 100dvh !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        align-items: center !important;
+    }
+
+    .auth-story {
+        min-height: 0 !important;
+        max-height: 100% !important;
+    }
+
+    .auth-panel {
+        align-self: center !important;
+        max-height: calc(100vh - 36px) !important;
+        max-height: calc(100dvh - 36px) !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+        padding-top: clamp(14px, 2.1vh, 22px) !important;
+        padding-bottom: clamp(12px, 1.8vh, 18px) !important;
+    }
+
+    /* Tighten vertical gaps without changing the design or colors. */
+    .auth-racket-mark {
+        height: clamp(48px, 6.2vh, 58px) !important;
+        margin-bottom: 0 !important;
+    }
+
+    .auth-racket-mark svg {
+        height: 100% !important;
+        max-height: 58px !important;
+    }
+
+    .auth-heading {
+        margin-bottom: clamp(9px, 1.5vh, 14px) !important;
+    }
+
+    .auth-heading h1 {
+        margin-bottom: 6px !important;
+    }
+
+    .auth-tabs {
+        margin-bottom: clamp(10px, 1.5vh, 14px) !important;
+    }
+
+    .auth-tabs a {
+        height: clamp(38px, 5vh, 44px) !important;
+    }
+
+    .auth-message {
+        margin-bottom: 9px !important;
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
+    }
+
+    .auth-form {
+        gap: clamp(9px, 1.35vh, 12px) !important;
+    }
+
+    .auth-field label {
+        margin-bottom: 5px !important;
+    }
+
+    .auth-input-wrap {
+        height: clamp(42px, 5.5vh, 48px) !important;
+    }
+
+    .auth-submit {
+        height: clamp(45px, 5.8vh, 50px) !important;
+        min-height: 0 !important;
+        margin-top: 1px !important;
+    }
+
+    .auth-register {
+        margin-top: 10px !important;
+    }
+
+    .auth-forgot {
+        margin-top: 8px !important;
+    }
+
+    .auth-copyright {
+        margin-top: 8px !important;
+    }
+}
+
+/* Short desktop/laptop screens: keep the whole card visible. */
+@media (min-width: 761px) and (max-height: 760px) {
+    .auth-shell {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+    }
+
+    .auth-panel {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+    }
+
+    .auth-racket-mark {
+        height: 42px !important;
+    }
+
+    .auth-heading {
+        margin-bottom: 8px !important;
+    }
+
+    .auth-tabs {
+        margin-bottom: 8px !important;
+    }
+
+    .auth-form {
+        gap: 7px !important;
+    }
+
+    .auth-input-wrap {
+        height: 40px !important;
+    }
+
+    .auth-register,
+    .auth-forgot,
+    .auth-copyright {
+        margin-top: 6px !important;
+    }
+}

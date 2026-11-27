@@ -1,0 +1,251 @@
+/* PickleHub admin/staff visual refresh. Presentation only; PHP and database logic are unchanged. */
+body.app-private.app-role-admin,
+body.app-private.app-role-staff {
+    --ph-admin-navy: #082b3a;
+    --ph-admin-navy-2: #0d3d4b;
+    --ph-admin-lime: #c8f21d;
+    --ph-admin-green: #16834a;
+    --ph-admin-ink: #183342;
+    --ph-admin-muted: #687c86;
+    --ph-admin-line: #dce7e9;
+    background: #edf3f2;
+    color: var(--ph-admin-ink);
+}
+
+body.app-private.app-role-admin .app-sidebar,
+body.app-private.app-role-staff .app-sidebar {
+    width: 258px;
+    border-right: 2px solid var(--ph-admin-lime);
+    background: linear-gradient(180deg, #062b3a 0%, #071f31 100%);
+    box-shadow: 8px 0 28px rgba(5, 31, 45, .13);
+}
+body.app-private.app-role-admin .app-sidebar::before,
+body.app-private.app-role-staff .app-sidebar::before {
+    opacity: .28;
+}
+body.app-private.app-role-admin .app-sidebar-brand,
+body.app-private.app-role-staff .app-sidebar-brand { color: #fff; }
+body.app-private.app-role-admin .app-sidebar-brand small,
+body.app-private.app-role-staff .app-sidebar-brand small { color: #b9d0d3; }
+body.app-private.app-role-admin .app-nav-caption,
+body.app-private.app-role-staff .app-nav-caption { color: #91b5bd; }
+body.app-private.app-role-admin .app-nav-link,
+body.app-private.app-role-staff .app-nav-link {
+    min-height: 42px;
+    border-radius: 9px;
+    color: #e2eef0;
+    transition: background .16s ease, color .16s ease, transform .16s ease;
+}
+body.app-private.app-role-admin .app-nav-link:hover,
+body.app-private.app-role-staff .app-nav-link:hover {
+    color: #fff;
+    background: rgba(255,255,255,.09);
+    transform: translateX(2px);
+}
+body.app-private.app-role-admin .app-nav-link.active,
+body.app-private.app-role-staff .app-nav-link.active {
+    color: #102d36;
+    background: var(--ph-admin-lime);
+    box-shadow: 0 4px 14px rgba(200,242,29,.17);
+    font-weight: 800;
+}
+body.app-private.app-role-admin .app-nav-link.active .app-nav-icon,
+body.app-private.app-role-staff .app-nav-link.active .app-nav-icon { color: #102d36; }
+body.app-private.app-role-admin .app-sidebar-account,
+body.app-private.app-role-staff .app-sidebar-account { border-top-color: rgba(220,242,245,.18); }
+body.app-private.app-role-admin .app-account-avatar,
+body.app-private.app-role-staff .app-account-avatar { color: #102d36; background: var(--ph-admin-lime); }
+body.app-private.app-role-admin .app-account-detail small,
+body.app-private.app-role-staff .app-account-detail small { color: #b9d0d3; }
+body.app-private.app-role-admin .app-logout-button,
+body.app-private.app-role-staff .app-logout-button { border-color: rgba(220,242,245,.3); border-radius: 9px; }
+body.app-private.app-role-admin .app-main-area,
+body.app-private.app-role-staff .app-main-area { margin-left: 258px; }
+body.app-private.app-role-admin .app-content,
+body.app-private.app-role-staff .app-content { max-width: none; padding: 26px clamp(16px, 2.2vw, 34px) 34px; }
+
+/* Compact sport-inspired page banner */
+body.app-private.app-role-admin .page-heading,
+body.app-private.app-role-staff .page-heading {
+    position: relative;
+    isolation: isolate;
+    min-height: 112px;
+    overflow: hidden;
+    margin: 0 0 22px;
+    padding: 23px 28px;
+    border: 1px solid rgba(203,239,55,.3);
+    border-left: 0;
+    border-top: 4px solid var(--ph-admin-lime);
+    border-radius: 17px;
+    background:
+        linear-gradient(105deg, rgba(5,43,55,.98) 0%, rgba(10,75,76,.96) 72%, rgba(20,112,83,.94) 100%);
+    box-shadow: 0 10px 26px rgba(9,48,57,.12);
+}
+body.app-private.app-role-admin .page-heading::after,
+body.app-private.app-role-staff .page-heading::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -48px;
+    right: 5%;
+    width: 245px;
+    height: 210px;
+    opacity: .17;
+    transform: rotate(-21deg);
+    background: repeating-linear-gradient(90deg, transparent 0 46px, #d5f5b0 47px 48px, transparent 49px 94px),
+                repeating-linear-gradient(0deg, transparent 0 46px, #d5f5b0 47px 48px, transparent 49px 94px);
+    pointer-events: none;
+}
+body.app-private.app-role-admin .page-heading h1,
+body.app-private.app-role-staff .page-heading h1 {
+    position: relative;
+    margin: 0 0 5px;
+    color: #fff;
+    font-size: clamp(1.45rem, 2.2vw, 2rem);
+    font-weight: 850;
+    letter-spacing: -.04em;
+}
+body.app-private.app-role-admin .page-heading .text-muted,
+body.app-private.app-role-staff .page-heading .text-muted,
+body.app-private.app-role-admin .page-heading p,
+body.app-private.app-role-staff .page-heading p { position: relative; margin: 0; color: #d7e9e8 !important; }
+
+/* Clean white work surfaces with restrained lime accents */
+body.app-private.app-role-admin .card,
+body.app-private.app-role-staff .card,
+body.app-private.app-role-admin .stat-card,
+body.app-private.app-role-staff .stat-card {
+    overflow: hidden;
+    border: 1px solid var(--ph-admin-line);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 7px 22px rgba(17,54,65,.055);
+}
+body.app-private.app-role-admin .card-header,
+body.app-private.app-role-staff .card-header { color: var(--ph-admin-ink); border-bottom-color: var(--ph-admin-line); }
+body.app-private.app-role-admin .stat-card,
+body.app-private.app-role-staff .stat-card { position: relative; padding: 19px 20px; }
+body.app-private.app-role-admin .stat-card::before,
+body.app-private.app-role-staff .stat-card::before { height: 4px; background: linear-gradient(90deg, #16834a 0 72%, var(--ph-admin-lime) 72%); }
+body.app-private.app-role-admin .stat-card::after,
+body.app-private.app-role-staff .stat-card::after { border-color: rgba(20,131,74,.08); }
+body.app-private.app-role-admin .stat-label,
+body.app-private.app-role-staff .stat-label { color: var(--ph-admin-muted); font-weight: 700; }
+body.app-private.app-role-admin .stat-value,
+body.app-private.app-role-staff .stat-value { color: #126c48; }
+
+body.app-private.app-role-admin .table,
+body.app-private.app-role-staff .table { --bs-table-color: #233d49; margin-bottom: 0; }
+body.app-private.app-role-admin .table thead th,
+body.app-private.app-role-staff .table thead th {
+    padding-top: .85rem;
+    padding-bottom: .85rem;
+    color: #153f43;
+    border-bottom: 1px solid #cbded7;
+    background: #eaf4e7;
+    font-size: .78rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+body.app-private.app-role-admin .table > :not(caption) > * > *,
+body.app-private.app-role-staff .table > :not(caption) > * > * { border-bottom-color: #e7eef0; }
+body.app-private.app-role-admin .table-hover > tbody > tr:hover > *,
+body.app-private.app-role-staff .table-hover > tbody > tr:hover > * { --bs-table-bg-state: #f4faed; }
+
+body.app-private.app-role-admin .form-control,
+body.app-private.app-role-staff .form-control,
+body.app-private.app-role-admin .form-select,
+body.app-private.app-role-staff .form-select {
+    min-height: 42px;
+    border-color: #cfdddf;
+    border-radius: 8px;
+    color: #203c48;
+    background-color: #fff;
+}
+body.app-private.app-role-admin textarea.form-control,
+body.app-private.app-role-staff textarea.form-control { min-height: auto; }
+body.app-private.app-role-admin .form-control:focus,
+body.app-private.app-role-staff .form-control:focus,
+body.app-private.app-role-admin .form-select:focus,
+body.app-private.app-role-staff .form-select:focus {
+    border-color: #70a94d;
+    box-shadow: 0 0 0 .2rem rgba(183,225,68,.22);
+}
+body.app-private.app-role-admin .btn-success,
+body.app-private.app-role-staff .btn-success {
+    --bs-btn-bg: #bdf21d;
+    --bs-btn-border-color: #b1e51b;
+    --bs-btn-hover-bg: #a9df12;
+    --bs-btn-hover-border-color: #9dcc10;
+    --bs-btn-active-bg: #9dcc10;
+    --bs-btn-color: #16313a;
+    --bs-btn-hover-color: #16313a;
+    --bs-btn-active-color: #16313a;
+    font-weight: 800;
+}
+body.app-private.app-role-admin .btn-outline-success,
+body.app-private.app-role-staff .btn-outline-success { --bs-btn-color: #176b4b; --bs-btn-border-color: #80ad8d; --bs-btn-hover-bg: #176b4b; --bs-btn-hover-border-color: #176b4b; }
+body.app-private.app-role-admin .schedule-booking,
+body.app-private.app-role-staff .schedule-booking {
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border: 1px solid #dcebdd;
+    border-left: 4px solid #91cf3b;
+    border-radius: 10px;
+    background: #f7fbf5;
+}
+body.app-private.app-role-admin #receiveStock,
+body.app-private.app-role-staff #receiveStock { border-top: 3px solid var(--ph-admin-lime); }
+body.app-private.app-role-admin details > summary,
+body.app-private.app-role-staff details > summary { cursor: pointer; }
+body.app-private.app-role-admin .app-footer,
+body.app-private.app-role-staff .app-footer { background: #e8f0ef; border-top-color: #d7e3e3; }
+body.app-private.app-role-admin .app-footer a,
+body.app-private.app-role-staff .app-footer a { color: #28644d; }
+
+@media (max-width: 991.98px) {
+    body.app-private.app-role-admin .app-sidebar,
+    body.app-private.app-role-staff .app-sidebar { width: min(290px, 86vw); }
+    body.app-private.app-role-admin .app-main-area,
+    body.app-private.app-role-staff .app-main-area { margin-left: 0; }
+    body.app-private.app-role-admin .app-content,
+    body.app-private.app-role-staff .app-content { padding: 18px 14px 28px; }
+    body.app-private.app-role-admin .page-heading,
+    body.app-private.app-role-staff .page-heading { min-height: 96px; padding: 19px 20px; }
+}
+@media (max-width: 575.98px) {
+    body.app-private.app-role-admin .page-heading,
+    body.app-private.app-role-staff .page-heading { align-items: flex-start; }
+    body.app-private.app-role-admin .page-heading .btn,
+    body.app-private.app-role-staff .page-heading .btn { width: 100%; }
+    body.app-private.app-role-admin .stat-card,
+    body.app-private.app-role-staff .stat-card { padding: 15px; }
+}
+
+
+/* Admin/staff page scroll repair: allow the document to grow naturally. */
+html:has(body.app-private.app-role-admin),
+html:has(body.app-private.app-role-staff),
+body.app-private.app-role-admin,
+body.app-private.app-role-staff {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+body.app-private.app-role-admin .app-shell,
+body.app-private.app-role-staff .app-shell {
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow: visible !important;
+}
+body.app-private.app-role-admin .app-main-area,
+body.app-private.app-role-staff .app-main-area,
+body.app-private.app-role-admin .app-content,
+body.app-private.app-role-staff .app-content {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+}
+body.app-private.app-role-admin .app-footer,
+body.app-private.app-role-staff .app-footer { flex: 0 0 auto; }

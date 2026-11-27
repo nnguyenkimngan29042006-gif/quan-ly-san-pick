@@ -1,0 +1,51 @@
+/* Customer-facing PickleHub sport theme: same navy/lime identity, lighter booking workspace. */
+body.app-private.app-role-customer {
+    --ph-customer-navy: #062b3a;
+    --ph-customer-navy-2: #0b4350;
+    --ph-customer-lime: #c8f21d;
+    --ph-customer-green: #087c55;
+    background: #edf4f3;
+    color: #153846;
+}
+body.app-private.app-role-customer .app-sidebar {
+    width: 258px;
+    border-right: 2px solid var(--ph-customer-lime);
+    background: linear-gradient(180deg, #062b3a 0%, #071f31 100%);
+    box-shadow: 8px 0 28px rgba(5,31,45,.13);
+}
+body.app-private.app-role-customer .app-sidebar-brand { color: #fff; }
+body.app-private.app-role-customer .app-sidebar-brand small,
+body.app-private.app-role-customer .app-account-detail small { color: #b9d0d3; }
+body.app-private.app-role-customer .app-nav-caption { color: #91b5bd; }
+body.app-private.app-role-customer .app-nav-link { min-height: 43px; border-radius: 9px; color: #e2eef0; transition: background .16s ease, color .16s ease, transform .16s ease; }
+body.app-private.app-role-customer .app-nav-link:hover { color: #fff; background: rgba(255,255,255,.09); transform: translateX(2px); }
+body.app-private.app-role-customer .app-nav-link.active { color: #102d36; background: var(--ph-customer-lime); box-shadow: 0 4px 14px rgba(200,242,29,.17); font-weight: 800; }
+body.app-private.app-role-customer .app-nav-link.active .app-nav-icon { color: #102d36; }
+body.app-private.app-role-customer .app-sidebar-account { border-top-color: rgba(220,242,245,.18); }
+body.app-private.app-role-customer .app-account-avatar { color: #102d36; background: var(--ph-customer-lime); }
+body.app-private.app-role-customer .app-logout-button { border-color: rgba(220,242,245,.3); border-radius: 9px; }
+body.app-private.app-role-customer .app-main-area { margin-left: 258px; }
+body.app-private.app-role-customer .app-content { max-width: none; padding: 25px clamp(14px, 2vw, 30px) 34px; }
+body.app-private.app-role-customer .app-mobile-bar { background: var(--ph-customer-navy); }
+body.app-private.app-role-customer .btn-success { --bs-btn-bg: #c8f21d; --bs-btn-border-color: #b5e20e; --bs-btn-hover-bg: #b5e20e; --bs-btn-hover-border-color: #a6d20b; --bs-btn-color: #102d36; --bs-btn-hover-color: #102d36; font-weight: 800; }
+body.app-private.app-role-customer .portal-panel,
+body.app-private.app-role-customer .portal-filter-panel,
+body.app-private.app-role-customer .portal-form-panel { border-color: #d6e4e7; box-shadow: 0 9px 25px rgba(9,47,60,.07); }
+body.app-private.app-role-customer .portal-kicker,
+body.app-private.app-role-customer .timeline-kicker { color: #087c55; }
+body.app-private.app-role-customer .timeline-scroll { border: 1px solid #cbdde1; border-radius: 13px; box-shadow: 0 8px 22px rgba(9,47,60,.07); }
+body.app-private.app-role-customer .timeline-selection { border-color: #d1e1d1; box-shadow: 0 8px 22px rgba(9,47,60,.055); }
+body.app-private.app-role-customer .timeline-slot { cursor: pointer; touch-action: manipulation; }
+body.app-private.app-role-customer .timeline-slot:focus-visible { outline: 3px solid #0b8d66; outline-offset: -3px; }
+@media (max-width: 991.98px) {
+    body.app-private.app-role-customer .app-sidebar { width: min(290px, 86vw); }
+    body.app-private.app-role-customer .app-main-area { margin-left: 0; }
+    body.app-private.app-role-customer .app-content { padding: 18px 14px 28px; }
+}
+/* Repair document scrolling for customer pages too; keep only the sidebar independently scrollable. */
+html:has(body.app-private.app-role-customer),
+body.app-private.app-role-customer { height: auto !important; min-height: 100% !important; overflow-x: hidden !important; overflow-y: auto !important; }
+body.app-private.app-role-customer .app-shell { height: auto !important; min-height: 100vh !important; overflow: visible !important; }
+body.app-private.app-role-customer .app-main-area,
+body.app-private.app-role-customer .app-content { height: auto !important; min-height: 0 !important; overflow: visible !important; }
+body.app-private.app-role-customer .app-footer { flex: 0 0 auto; }

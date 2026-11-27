@@ -1,0 +1,271 @@
+/* Booking page: one venue photograph, a clear calendar and compact court prices. */
+.timeline-page { max-width: 1320px; padding-bottom: 12px; }
+.sports-campaign { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); min-height: 430px; padding: 40px 46px 68px; margin-bottom: 0; border: 1px solid #3d7766; border-radius: 26px; background: #073c33; box-shadow: 0 18px 42px #163e301c; }
+.sports-campaign::before { background: linear-gradient(110deg, #062c2af2 12%, #064a3dd6 54%, #0d6b485c); }
+.sports-campaign-court { opacity: .2; }
+.sports-campaign-glow { position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse at var(--glow-x, 77%) var(--glow-y, 40%), #b5eb5752, transparent 48%); pointer-events: none; }
+.sports-campaign h2 { max-width: 650px; font-size: clamp(34px, 4.1vw, 60px); font-weight: 850; line-height: 1.09; letter-spacing: -.045em; }
+.sports-campaign h2 em { color: #e1ff78; text-shadow: 0 4px 22px #b9ff5330; }
+.sports-campaign-kicker { display: inline-flex; align-items: center; gap: 9px; padding: 7px 11px; border: 1px solid #90bd794a; border-radius: 6px; background: #d8f4770a; font-size: 10px; letter-spacing: .1em; }
+.sports-campaign-kicker > i { width: 5px; height: 5px; flex-shrink: 0; border-radius: 50%; background: #d8f477; }
+.sports-campaign-copy > p { font-size: 15px; line-height: 1.65; color: #c4e1d1; }
+.sports-campaign-cta { min-height: 46px; padding-inline: 20px; border-radius: 8px; font-size: 12px; box-shadow: 0 3px 0 #8cab45; }
+.sports-campaign-secondary { display: inline-flex; align-items: center; gap: 10px; padding: 12px 4px; color: #edf7e9; font-size: 13px; text-decoration: none; }
+.sports-campaign-secondary:hover { color: #d8f477; text-decoration: underline; text-underline-offset: 5px; }
+.sports-visual { position: relative; display: grid; place-items: center; min-width: 0; min-height: 330px; perspective: 900px; }
+.sports-scene-floor { position: absolute; left: 5%; right: 1%; bottom: -5px; height: 112px; border: 1px solid #d5f19b52; border-radius: 12px; background: linear-gradient(90deg, transparent 49.6%, #d5f19b52 49.6% 50.4%, transparent 50.4%), linear-gradient(0deg, transparent 49%, #d5f19b36 49% 51%, transparent 51%), #a8df5c12; transform: rotateX(64deg) rotateZ(-10deg); box-shadow: 0 14px 25px #022d2480; }
+.sports-athlete-card { z-index: 2; height: 302px; width: min(78%, 320px); border: 4px solid #edf4d7; border-radius: 17px; box-shadow: 10px 13px 0 #d2fc642b, 0 26px 40px #001d2380; transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) rotateZ(-3deg); transition: transform .3s; }
+.sports-athlete-card > img { border-radius: 11px; }
+.sports-athlete-tag { right: -20px; top: 19px; padding: 14px; border-radius: 8px; font-size: 22px; background: #e1ff78; box-shadow: 4px 6px 0 #0c493d66; }
+.sports-athlete-card figcaption { padding: 48px 17px 15px; }
+.sports-athlete-card figcaption strong { font-size: 24px; }
+.sports-orbit-ball { position: absolute; z-index: 3; display: block; width: 64px; height: 64px; border: 1px solid #f0ff85; border-radius: 50%; background: radial-gradient(circle at 36% 25%, #597319 0 3px, transparent 4px), radial-gradient(circle at 65% 34%, #557117 0 3px, transparent 4px), radial-gradient(circle at 30% 55%, #405913 0 4px, transparent 5px), radial-gradient(circle at 65% 68%, #405913 0 4px, transparent 5px), radial-gradient(circle at 50% 86%, #3d5614 0 3px, transparent 4px), radial-gradient(circle at 30% 22%, #f1ff97, #d8f75a 35%, #8dad29 83%); box-shadow: inset -7px -8px 12px #40661b55, inset 4px 4px 7px #f9ffc680, 0 14px 16px #012d2e55; pointer-events: none; }
+.sports-orbit-ball--large { right: 0; top: 16px; }
+.sports-orbit-ball--small { left: 0; bottom: 6px; width: 43px; height: 43px; opacity: .88; z-index: 1; }
+.is-motion-enabled .sports-athlete-card { animation: campaign-float 4s ease-in-out infinite; }
+.is-motion-enabled .sports-orbit-ball--large { animation: campaign-ball 3s ease-in-out infinite; }
+.is-motion-enabled .sports-orbit-ball--small { animation: campaign-ball 3.7s -1.4s ease-in-out infinite reverse; }
+.is-motion-enabled .sports-scene-floor { animation: campaign-floor 4s ease-in-out infinite; }
+.is-motion-enabled .sports-campaign-glow { animation: campaign-glow 6s ease-in-out infinite; }
+.is-motion-paused .sports-athlete-card, .is-motion-paused .sports-orbit-ball, .is-motion-paused .sports-scene-floor, .is-motion-paused .sports-campaign-glow { animation: none; translate: none; rotate: none; }
+@keyframes campaign-float { 0%, 100% { translate: 0 8px; rotate: -1deg; } 50% { translate: 0 -14px; rotate: 1deg; } }
+@keyframes campaign-ball { 0%, 100% { translate: -4px 14px; rotate: -12deg; } 50% { translate: 7px -18px; rotate: 35deg; } }
+@keyframes campaign-floor { 0%, 100% { opacity: .45; } 50% { opacity: .9; } }
+@keyframes campaign-glow { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+.sports-campaign-footer { left: 26px; right: 26px; bottom: 15px; gap: 20px; font-size: 9px; }
+.sports-campaign-footer > span { max-width: 46%; }
+.sports-motion-control { display: flex; align-items: center; gap: 10px; }
+.sports-motion-control > span { color: #c7e5c9; font-size: 10px; }
+.sports-campaign-footer button { display: inline-flex; align-items: center; gap: 9px; min-height: 36px; padding: 7px 12px; border: 1px solid #9abd7875; border-radius: 8px; background: #082f29cc; color: #ebf8cf; font-size: 11px; font-weight: 650; }
+.sports-campaign-footer button:hover { border-color: #d8f477; background: #163f29; }
+.sports-campaign-footer button > i { position: relative; width: 27px; height: 15px; border-radius: 12px; background: #47705c; }
+.sports-campaign-footer button > i::after { content: ""; position: absolute; width: 11px; height: 11px; top: 2px; left: 2px; border-radius: 50%; background: #ecf7d8; }
+.sports-campaign-footer button[aria-pressed="true"] > i { background: #d8f477; }
+.sports-campaign-footer button[aria-pressed="true"] > i::after { left: 14px; background: #315533; }
+.venue-facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 0 28px; padding: 23px 12px; border-bottom: 1px solid #dbe4dd; }
+.venue-facts > div { display: flex; align-items: center; justify-content: center; gap: 14px; padding-inline: 14px; }
+.venue-facts > div + div { border-left: 1px solid #dbe4dd; }
+.venue-fact-icon { display: grid; flex-shrink: 0; place-items: center; width: 42px; height: 42px; border: 1px solid #dce6cb; border-radius: 12px; background: #ecf3df; color: #28604a; font-size: 24px; line-height: 1; }
+.venue-fact-icon svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.venue-facts strong, .venue-facts small { display: block; }
+.venue-facts strong { color: #234638; font-size: 14px; font-weight: 700; }
+.venue-facts small { margin-top: 3px; color: #64766b; font-size: 12px; }
+.booking-workspace { position: relative; padding: 28px; border: 1px solid #dce5df; border-top: 3px solid #b6d86f; border-radius: 22px; background: #fff; box-shadow: 0 14px 34px #173e300a; scroll-margin-top: 24px; }
+.booking-workspace .timeline-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 510px); gap: 20px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; color: #173c2d; }
+.booking-workspace .timeline-intro::after { display: none; }
+.booking-workspace .timeline-eyebrow { padding: 0; background: none; color: #51735e; font-size: 10px; letter-spacing: .14em; }
+.booking-workspace .timeline-intro h1 { margin: 8px 0; color: #173c2d; font-size: clamp(26px, 2.7vw, 36px); font-weight: 800; }
+.booking-workspace .timeline-intro p { color: #64766b; font-size: 13px; }
+.booking-workspace .timeline-filter { padding: 14px; border: 1px solid #e0e7df; border-radius: 12px; background: #f6f8f3; }
+.booking-workspace .timeline-filter label { color: #496251; font-size: 12px; }
+.booking-workspace .timeline-date-arrow { color: #2b6149; border-color: #d2ded2; background: #fff; }
+.booking-workspace .timeline-filter-bottom button { border-color: #176347; background: #176347; color: #fff; }
+.booking-workspace .timeline-filter-bottom button:hover { border-color: #10472f; background: #10472f; }
+.booking-steps { display: flex; flex-wrap: wrap; gap: 12px 24px; list-style: none; margin: 24px 0 0; padding: 15px 0; border-top: 1px solid #edf0eb; border-bottom: 1px solid #edf0eb; }
+.booking-steps li { display: flex; align-items: center; gap: 8px; color: #65766b; font-size: 12px; }
+.booking-steps li > span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #edf3e8; color: #31573b; font-size: 10px; font-weight: 800; }
+.booking-steps li:first-child { color: #234d37; font-weight: 700; }
+.booking-steps li:first-child > span { background: #daefaa; }
+.booking-workspace .alert { margin-top: 16px; }
+.booking-workspace .timeline-toolbar { gap: 12px; margin: 18px 0 22px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.booking-workspace .timeline-legend { gap: 10px 16px; }
+.booking-workspace .timeline-legend > span { font-size: 11px; font-weight: 500; }
+.booking-workspace .timeline-key { width: 12px; height: 12px; border-radius: 3px; box-shadow: none; }
+.booking-workspace .timeline-price-link { font-size: 12px; }
+.booking-workspace .timeline-heading { margin-bottom: 5px; gap: 12px; }
+.booking-workspace .timeline-kicker { font-size: 11px; letter-spacing: .04em; }
+.booking-workspace .timeline-heading h2 { margin-top: 5px; font-size: 23px; font-weight: 750; }
+.booking-workspace .timeline-count { display: inline-flex; align-items: center; gap: 6px; color: #6a7a70; font-size: 11px; font-weight: 500; }
+.timeline-count > i { width: 6px; height: 6px; border-radius: 50%; background: #2e8c64; }
+.booking-workspace .timeline-help { max-width: 850px; margin: 8px 0 14px; font-size: 12px; line-height: 1.7; }
+.booking-workspace .timeline-jumps { display: flex; gap: 6px; margin-bottom: 12px; }
+.booking-workspace .timeline-jumps button { padding: 6px 12px; border-color: #d5e1d6; border-radius: 7px; font-size: 11px; }
+.booking-workspace .timeline-scroll { border-color: #cbd9d1; border-radius: 10px; background: linear-gradient(#e7f0e9 0 38px, #fff 38px); }
+.booking-workspace .timeline-table { --court-width: 100px; min-width: calc(var(--court-width) + var(--timeline-slots) * 32px); }
+.booking-workspace .timeline-time-heading { height: 38px; background: #e7f0e9; color: #365d49; font-size: 9px; }
+.booking-workspace .timeline-table thead .timeline-court-heading { background: #e7f0e9; font-size: 10px; }
+.booking-workspace .timeline-court-heading { background: #f0f5ee; }
+.booking-workspace .timeline-court-name { height: 58px; }
+.booking-workspace .timeline-court-name strong { white-space: normal; font-size: 11px; line-height: 1.25; }
+.booking-workspace .timeline-court-name small { margin-top: 4px; font-size: 9px; }
+.booking-workspace .timeline-cell { height: 58px; border-color: #cbd9d1; }
+.booking-workspace .timeline-state, .booking-workspace .timeline-slot { height: 57px; }
+.booking-workspace .timeline-table.timeline-table--staff { min-width: calc(var(--court-width) + var(--timeline-slots) * 58px); }
+.booking-workspace .timeline-table--staff .timeline-cell,
+.booking-workspace .timeline-table--staff .timeline-court-name { height: 76px; }
+.booking-workspace .timeline-table--staff .timeline-state,
+.booking-workspace .timeline-table--staff .timeline-slot { height: 75px; }
+.booking-workspace .timeline-table--staff .timeline-booking-label--name { flex-direction: column; gap: 3px; padding: 5px 3px; white-space: normal; line-height: 1.15; text-align: center; }
+.booking-workspace .timeline-booking-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; max-width: 100%; overflow: hidden; overflow-wrap: anywhere; font-size: 10px; font-weight: 750; }
+.booking-workspace .timeline-booking-meta { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9px; font-weight: 600; }
+.booking-workspace .timeline-cell--awaiting .timeline-state { background: #cfeaff; color: #084979; }
+.booking-workspace .timeline-cell--pending .timeline-state { background: #ffe6aa; color: #765012; }
+.booking-workspace .timeline-cell--past .timeline-state { background: repeating-linear-gradient(135deg, #e1e6e2, #e1e6e2 5px, #dce2dd 5px, #dce2dd 6px); }
+.booking-workspace .timeline-key--past { background: #dce2dd; }
+.booking-workspace .timeline-slot { background: #fafdfa; }
+.booking-workspace .timeline-slot:hover { background: #e5f0d3; }
+.booking-workspace .timeline-slot.is-selected { background: #147457; box-shadow: inset 0 0 0 1px #0b533b; }
+.booking-workspace .timeline-slot.is-selected::after { content: "✓"; display: block; color: #fff; font-size: 15px; font-weight: 700; }
+.booking-workspace .timeline-selection { padding: 18px 20px; border: 1px solid #d3e3c6; border-radius: 12px; background: #f3f7ed; box-shadow: none; }
+.booking-workspace .timeline-selection-label { font-size: 10px; }
+.booking-workspace .timeline-selection h3 { font-size: 17px; font-weight: 750; }
+.booking-workspace .timeline-selection p { max-width: 640px; font-size: 12px; line-height: 1.6; }
+.booking-workspace .timeline-selection-actions strong { font-size: 23px; font-variant-numeric: tabular-nums; }
+.booking-workspace .timeline-selection-actions .btn { min-height: 44px; font-size: 13px; }
+.booking-workspace .timeline-selection:has(#timelineContinue:not(.disabled)) { border-color: #78a96f; box-shadow: 0 0 0 2px #edf4e7; }
+.booking-workspace .portal-disclaimer { margin: 12px 0 0; font-size: 11px; }
+.timeline-prices { margin-top: 40px; scroll-margin-top: 24px; }
+.timeline-prices > .timeline-heading { margin-bottom: 20px; gap: 12px; }
+.timeline-prices h2 { font-size: clamp(24px, 2.3vw, 30px); font-weight: 800; }
+.timeline-prices .timeline-kicker { color: #698066; font-size: 10px; }
+.venue-price-note { color: #6b7d6f; font-size: 12px; }
+.venue-showcase { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 20px; align-items: stretch; }
+.venue-photo { display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; border: 1px solid #d7e2d7; background: #e8eee4; }
+.venue-photo-frame { position: relative; flex: 1; min-height: 330px; overflow: hidden; }
+.venue-photo-frame img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; aspect-ratio: auto; object-fit: cover; object-position: center bottom; }
+.venue-photo-frame::after { content: ""; position: absolute; inset: 65% 0 0; background: linear-gradient(transparent, #0c2c24a6); pointer-events: none; }
+.venue-photo-label { position: absolute; z-index: 1; left: 22px; bottom: 20px; right: 15px; color: #f5f9e9; font-size: 10px; font-weight: 750; letter-spacing: .11em; }
+.venue-photo figcaption { padding: 9px 14px; font-size: 9px; background: #f0f4ed; }
+.venue-court-list { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.venue-court-card { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; column-gap: 14px; row-gap: 10px; flex: 1; padding: 18px; border: 1px solid #dbe4da; border-radius: 15px; background: #fff; transition: border-color .18s, box-shadow .18s; }
+.venue-court-card:hover { border-color: #96b287; background: #fbfdf8; box-shadow: 0 6px 18px #163d2c0a; }
+.venue-court-number { align-self: start; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 11px; background: #eff3e8; color: #608058; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.venue-court-info { min-width: 0; }
+.venue-court-info .timeline-price-code { font-size: 9px; letter-spacing: .09em; color: #6b8265; }
+.venue-court-info h3 { margin: 3px 0 4px; font-size: 17px; font-weight: 750; line-height: 1.3; }
+.venue-court-info p { margin: 0; color: #7a857b; font-size: 11px; }
+.venue-discount { display: block; margin-top: 5px; color: #267142; font-size: 10px; }
+.venue-court-price { text-align: right; }
+.venue-court-price strong { display: block; color: #245d42; font-size: 20px; font-weight: 750; white-space: nowrap; }
+.venue-court-price strong small { margin-left: 3px; font-size: 10px; color: #6a7b6d; font-weight: 400; }
+.venue-court-price > span { display: block; margin-top: 3px; font-size: 10px; color: #71806f; }
+.venue-court-action { display: flex; grid-column: 2 / -1; align-items: center; justify-content: space-between; min-height: 32px; padding-top: 10px; border-top: 1px solid #edf0e9; color: #216643; font-size: 12px; font-weight: 700; text-decoration: none; }
+.venue-court-action > span { font-size: 18px; line-height: 1; }
+.venue-court-action:hover { color: #0c432c; }
+.venue-membership { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 430px); gap: 20px 32px; align-items: center; margin-top: 28px; padding: 28px; border: 1px solid #d6e0cd; border-radius: 18px; background: #eaf0de; }
+.venue-membership .timeline-kicker { color: #637e4e; font-size: 10px; }
+.venue-membership h2 { margin: 7px 0 10px; font-size: 24px; font-weight: 750; }
+.venue-membership p { max-width: 530px; margin: 0; color: #64735c; font-size: 12px; line-height: 1.7; }
+.venue-tier-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.venue-tier { display: flex; flex-direction: column; align-items: center; padding: 14px 8px; border: 1px solid #d1dcc8; border-radius: 12px; background: linear-gradient(145deg, #ffffffa8, #f7f9f1); box-shadow: 0 5px 14px #4d6a3008; }
+.venue-tier > span { color: #5a6d5c; font-size: 11px; font-weight: 600; }
+.venue-tier > strong { margin-top: 3px; color: #466143; font-size: 28px; font-weight: 800; }
+.venue-tier > small { color: #6f7f6b; font-size: 9px; }
+.venue-tier--gold { border-color: #dfd3a4; background: #faf5e2; }
+.venue-tier--gold > strong { color: #866925; }
+.venue-tier--diamond { border-color: #b9d7cd; background: #e4f1eb; }
+.venue-tier--diamond > strong { color: #23685b; }
+.venue-membership-link { grid-column: 1 / -1; justify-self: start; color: #315e39; font-size: 12px; font-weight: 750; text-underline-offset: 4px; }
+.venue-contact { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 28px; padding: 22px 0 8px; border-top: 1px solid #dce4d9; }
+.venue-contact > div { margin-right: auto; }
+.venue-contact strong, .venue-contact > div > span { display: block; }
+.venue-contact strong { font-size: 17px; font-weight: 700; }
+.venue-contact > div > span { margin-top: 5px; color: #6b7a6c; font-size: 12px; }
+.venue-contact > a { display: inline-flex; align-items: center; gap: 18px; min-height: 42px; padding: 9px 15px; border: 1px solid #b5cbb6; border-radius: 8px; color: #245d42; font-size: 12px; font-weight: 700; text-decoration: none; }
+.venue-contact > a:first-of-type { background: #173e30; border-color: #173e30; color: #eff8e4; }
+.timeline-page a:focus-visible, .timeline-page button:focus-visible { outline: 3px solid #62914b; outline-offset: 3px; }
+.timeline-page .timeline-slot:focus-visible { outline-offset: -3px; }
+@media (max-width: 1100px) {
+    .booking-workspace .timeline-intro { grid-template-columns: minmax(0, 1fr); }
+    .booking-workspace .timeline-filter { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "dateLabel courtLabel" "dateControl courtControl"; }
+    .venue-showcase { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+    .venue-court-card { grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px; }
+    .venue-court-number { width: 36px; height: 36px; font-size: 18px; }
+    .venue-court-price { grid-column: 2; text-align: left; }
+    .venue-membership { grid-template-columns: minmax(0, 1fr) minmax(0, 350px); }
+}
+@media (max-width: 760px) {
+    .sports-campaign { padding: 28px 26px 70px; min-height: 360px; gap: 20px; border-radius: 18px; }
+    .sports-campaign h2 { font-size: 32px; }
+    .sports-visual { min-height: 265px; }
+    .sports-athlete-card { height: 225px; }
+    .sports-orbit-ball--large { width: 48px; height: 48px; }
+    .sports-orbit-ball--small { width: 32px; height: 32px; }
+    .sports-campaign-kicker { font-size: 9px; }
+    .sports-campaign-copy > p { font-size: 13px; }
+    .sports-campaign-secondary { font-size: 12px; }
+    .venue-facts { gap: 12px; padding: 18px 0; margin-bottom: 20px; }
+    .venue-facts > div { padding: 0 5px; gap: 0; align-items: flex-start; text-align: center; }
+    .venue-fact-icon { display: none; }
+    .venue-facts strong { font-size: 12px; }
+    .venue-facts small { font-size: 10px; line-height: 1.5; }
+    .booking-workspace { padding: 20px; border-radius: 16px; }
+    .booking-workspace .timeline-table { --court-width: 88px; min-width: calc(var(--court-width) + var(--timeline-slots) * 42px); }
+    .booking-workspace .timeline-time-heading { font-size: 10px; }
+    .booking-workspace .timeline-selection { padding: 15px; }
+    .booking-workspace .timeline-selection-actions { width: 100%; justify-content: space-between; }
+    .venue-showcase { grid-template-columns: minmax(0, 1fr); }
+    .venue-photo-frame { min-height: 0; aspect-ratio: 5 / 3; }
+    .venue-court-card { grid-template-columns: 40px minmax(0, 1fr) auto; padding: 16px; }
+    .venue-court-price { grid-column: auto; text-align: right; }
+    .venue-membership { grid-template-columns: minmax(0, 1fr); padding: 22px; }
+}
+@media (max-width: 480px) {
+    .sports-campaign { grid-template-columns: minmax(0, 1fr) 116px; padding: 25px 18px 94px; min-height: 0; gap: 12px; }
+    .sports-campaign h2 { font-size: clamp(23px, 6vw, 28px); line-height: 1.12; }
+    .sports-campaign-kicker { display: block; padding: 0; border: 0; background: none; font-size: 8px; line-height: 1.7; letter-spacing: .06em; margin-bottom: 10px; }
+    .sports-campaign-kicker > i { display: none; }
+    .sports-campaign-copy > p { font-size: 11px; line-height: 1.5; margin-bottom: 16px; }
+    .sports-campaign-cta { min-height: 40px; padding: 9px 11px; font-size: 10px; gap: 10px; }
+    .sports-campaign-actions { gap: 7px; }
+    .sports-campaign-secondary { padding: 6px 0; font-size: 10px; }
+    .sports-visual { min-height: 210px; }
+    .sports-scene-floor { left: -10%; right: -10%; bottom: 0; height: 62px; }
+    .sports-orbit-ball--large { width: 34px; height: 34px; top: 7px; right: -5px; }
+    .sports-orbit-ball--small { width: 24px; height: 24px; left: -5px; bottom: 6px; }
+    .sports-athlete-card { width: 116px; height: 164px; border-width: 3px; border-radius: 9px; box-shadow: 6px 9px 0 #d2fc6430, 0 12px 24px #001d2340; }
+    .sports-athlete-card > img { border-radius: 6px; }
+    .sports-athlete-card figcaption { padding: 24px 7px 9px; }
+    .sports-athlete-card figcaption span { font-size: 6px; letter-spacing: .04em; }
+    .sports-athlete-card figcaption strong { font-size: 13px; line-height: 1.25; }
+    .sports-athlete-card figcaption small { font-size: 7px; line-height: 1.4; }
+    .sports-athlete-tag { top: 8px; right: -8px; padding: 8px; font-size: 13px; }
+    .sports-campaign-footer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; left: 18px; right: 18px; bottom: 14px; font-size: 8px; }
+    .sports-campaign-footer > span { max-width: 100%; }
+    .sports-motion-control { justify-content: flex-end; }
+    .sports-motion-control > span { display: none; }
+    .sports-campaign-footer button { min-height: 36px; font-size: 11px; }
+    .venue-facts { gap: 0; }
+    .venue-facts strong { font-size: 11px; }
+    .venue-facts small { font-size: 9px; }
+    .booking-workspace { padding: 16px; }
+    .booking-workspace .timeline-intro h1 { font-size: 25px; }
+    .booking-workspace .timeline-filter { grid-template-columns: minmax(0, 1fr); grid-template-areas: "dateLabel" "dateControl" "courtLabel" "courtControl"; gap: 7px; padding: 12px; }
+    .booking-workspace .timeline-filter label[for="timelineCourt"] { margin-top: 5px; }
+    .booking-workspace .timeline-filter input, .booking-workspace .timeline-filter select { font-size: 16px; }
+    .booking-steps { gap: 9px 10px; margin-top: 18px; }
+    .booking-steps li { font-size: 10px; gap: 5px; }
+    .booking-steps li > span { width: 21px; height: 21px; font-size: 9px; }
+    .booking-workspace .timeline-legend { gap: 9px 12px; }
+    .booking-workspace .timeline-legend > span { font-size: 10px; }
+    .booking-workspace .timeline-heading h2 { font-size: 22px; }
+    .booking-workspace .timeline-selection h3 { font-size: 16px; }
+    .booking-workspace .timeline-selection-actions strong { font-size: 20px; }
+    .booking-workspace .timeline-selection-actions .btn { font-size: 12px; }
+    .timeline-prices { margin-top: 28px; }
+    .venue-court-card { grid-template-columns: 32px minmax(0, 1fr) auto; column-gap: 9px; padding: 14px 12px; }
+    .venue-court-number { width: 32px; height: 36px; border-radius: 8px; font-size: 16px; }
+    .venue-court-info h3 { font-size: 14px; }
+    .venue-court-info p { font-size: 10px; }
+    .venue-court-price strong { font-size: 16px; }
+    .venue-court-price strong small { font-size: 9px; }
+    .venue-court-price > span { font-size: 9px; }
+    .venue-photo-label { left: 15px; bottom: 15px; font-size: 8px; }
+    .venue-membership { padding: 20px; }
+    .venue-membership h2 { font-size: 22px; }
+    .venue-tier > strong { font-size: 25px; }
+    .venue-tier-list { gap: 7px; }
+    .venue-contact { gap: 12px; }
+    .venue-contact > div { width: 100%; }
+    .venue-contact > a { padding-inline: 12px; font-size: 11px; }
+}
+@media (max-width: 360px) {
+    .sports-campaign { grid-template-columns: minmax(0, 1fr) 96px; padding-inline: 15px; }
+    .sports-campaign h2 { font-size: 22px; }
+    .sports-athlete-card { width: 96px; }
+    .venue-court-card { grid-template-columns: 32px minmax(0, 1fr); }
+    .venue-court-price { grid-column: 2; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .venue-court-card { transition: none; }
+}

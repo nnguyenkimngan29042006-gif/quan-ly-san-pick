@@ -1,0 +1,28 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+config/database.local.php
+
+# Uploaded payment proofs and runtime data
+/storage/payment-proofs/*
+!/storage/payment-proofs/.htaccess
+*.log
+error_log
+
+# Temporary and backup files
+*.tmp
+*.temp
+*.bak
+*.old
+*~
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+
+# Optional JavaScript dependencies
+/node_modules/

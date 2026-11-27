@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" role="img" aria-labelledby="title desc">
+  <title id="title">PickleHub logo</title>
+  <desc id="desc">A lime pickleball with navy speed streaks beside the PickleHub wordmark.</desc>
+  <defs>
+    <linearGradient id="ball" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B8F52B"/>
+      <stop offset="1" stop-color="#79D313"/>
+    </linearGradient>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#164B91"/>
+      <stop offset="1" stop-color="#082D63"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Motion streaks -->
+  <path d="M36 103 L154 61 L124 91 L36 118 Z" fill="#0B397D"/>
+  <path d="M19 139 L145 108 L119 132 L19 151 Z" fill="#14549B"/>
+  <path d="M45 170 L143 151 L121 171 L45 180 Z" fill="#0B397D"/>
+
+  <!-- Pickleball -->
+  <circle cx="181" cy="126" r="76" fill="url(#ball)" stroke="#69B90D" stroke-width="5"/>
+  <g fill="#F4FFD9" opacity=".96">
+    <ellipse cx="151" cy="81" rx="9" ry="13" transform="rotate(28 151 81)"/>
+    <ellipse cx="194" cy="68" rx="9" ry="13" transform="rotate(-8 194 68)"/>
+    <ellipse cx="226" cy="91" rx="9" ry="13" transform="rotate(-35 226 91)"/>
+    <ellipse cx="135" cy="125" rx="9" ry="13" transform="rotate(-12 135 125)"/>
+    <ellipse cx="181" cy="119" rx="9" ry="13"/>
+    <ellipse cx="224" cy="137" rx="9" ry="13" transform="rotate(24 224 137)"/>
+    <ellipse cx="158" cy="166" rx="9" ry="13" transform="rotate(28 158 166)"/>
+    <ellipse cx="201" cy="177" rx="9" ry="13" transform="rotate(-18 201 177)"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="285" y="151" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="800" letter-spacing="-5" fill="url(#navy)">Pickle</text>
+  <text x="626" y="151" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="800" letter-spacing="-5" fill="#79D313">Hub</text>
+
+  <!-- Tagline -->
+  <text x="292" y="211" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" letter-spacing="2" fill="#315B8C">ĐẶT SÂN &amp; DỊCH VỤ</text>
+  <path d="M292 235 C420 264 570 263 715 231" fill="none" stroke="#8DDB18" stroke-width="8" stroke-linecap="round"/>
+</svg>

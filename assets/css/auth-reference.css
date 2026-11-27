@@ -1,0 +1,809 @@
+/* PickleHub login: exact split layout based on the two supplied references.
+   Loaded after all legacy styles to prevent selector collisions. */
+html, body.auth-page {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+}
+body.auth-page {
+    position: fixed !important;
+    inset: 0 !important;
+    background: #eef5ff !important;
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+}
+body.auth-page::before, body.auth-page::after { display: none !important; content: none !important; }
+.auth-shell {
+    position: relative !important;
+    z-index: 1 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 60%) minmax(0, 40%) !important;
+    gap: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: transparent !important;
+    box-sizing: border-box !important;
+}
+/* The uploaded reference already contains the exact left-side composition. */
+.auth-story {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: url("../images/auth-hero-reference.png") center center / cover no-repeat !important;
+}
+.auth-story > * { display: none !important; }
+.auth-story::before, .auth-story::after { display: none !important; content: none !important; }
+/* Right-side login card follows reference image 2. */
+.auth-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    position: relative !important;
+    inset: auto !important;
+    align-self: stretch !important;
+    justify-self: stretch !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: clamp(18px, 2.7vh, 28px) clamp(28px, 5.2vw, 76px) 20px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    border: 0 !important;
+    border-radius: 30px 0 0 30px !important;
+    background: linear-gradient(rgba(255,255,255,.965), rgba(255,255,255,.965)), url("../images/courts/pickleball-venue-3-courts.jpg") center / cover no-repeat !important;
+    box-shadow: -12px 0 38px rgba(16,54,101,.10) !important;
+}
+.auth-panel::before, .auth-panel::after { display: none !important; content: none !important; }
+.auth-back { display: none !important; }
+.auth-panel-content {
+    display: block !important;
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: 620px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+.auth-racket-mark, .auth-overline { display: none !important; }
+.auth-heading {
+    display: block !important;
+    margin: 0 0 clamp(16px, 2.3vh, 22px) !important;
+    padding: 0 !important;
+    text-align: center !important;
+}
+.auth-heading h1 {
+    display: block !important;
+    margin: 0 0 8px !important;
+    color: #0b326b !important;
+    font-size: clamp(30px, 3vw, 42px) !important;
+    font-weight: 900 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -1px !important;
+}
+.auth-heading p {
+    display: block !important;
+    margin: 0 !important;
+    color: #45658f !important;
+    font-size: clamp(14px, 1.3vw, 18px) !important;
+    line-height: 1.45 !important;
+}
+.auth-tabs {
+    display: grid !important;
+    position: static !important;
+    grid-template-columns: 1fr 1fr !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 0 clamp(16px, 2.8vh, 26px) !important;
+    padding: 5px !important;
+    gap: 0 !important;
+    border: 0 !important;
+    border-radius: 40px !important;
+    background: #e8efff !important;
+    box-sizing: border-box !important;
+}
+.auth-tabs a, .auth-tabs a.is-active {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    height: clamp(44px, 6.5vh, 58px) !important;
+    margin: 0 !important;
+    padding: 0 10px !important;
+    border: 0 !important;
+    border-radius: 32px !important;
+    color: #0754b5 !important;
+    background: transparent !important;
+    font-size: clamp(14px, 1.25vw, 17px) !important;
+    font-weight: 850 !important;
+    line-height: 1.2 !important;
+    text-decoration: none !important;
+    text-indent: 0 !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+}
+.auth-tabs a.is-active {
+    color: #fff !important;
+    background: linear-gradient(100deg,#082f6d,#075bbd) !important;
+    box-shadow: 0 5px 12px rgba(5,62,139,.18) !important;
+}
+.auth-message {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 0 16px !important;
+    padding: 12px 16px !important;
+    border: 1px solid #ffcaca !important;
+    border-radius: 14px !important;
+    background: #fff1f1 !important;
+    color: #bd2929 !important;
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+    box-sizing: border-box !important;
+}
+.auth-form {
+    display: grid !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: clamp(15px, 2.2vh, 21px) !important;
+}
+.auth-field, .auth-field:nth-of-type(1), .auth-field:nth-of-type(2) {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.auth-field label {
+    display: block !important;
+    position: static !important;
+    margin: 0 0 8px !important;
+    padding: 0 !important;
+    color: #102f61 !important;
+    font-size: 15px !important;
+    font-weight: 850 !important;
+    line-height: 1.3 !important;
+}
+.auth-input-wrap, .auth-input-wrap:focus-within {
+    display: flex !important;
+    position: relative !important;
+    align-items: center !important;
+    width: 100% !important;
+    height: clamp(50px, 7.2vh, 62px) !important;
+    min-height: 50px !important;
+    margin: 0 !important;
+    padding: 0 17px !important;
+    gap: 12px !important;
+    border: 1.5px solid #d6e2f2 !important;
+    border-radius: 32px !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+.auth-input-icon {
+    display: block !important;
+    position: static !important;
+    flex: 0 0 20px !important;
+    width: 20px !important;
+    height: 20px !important;
+    margin: 0 !important;
+    stroke: #123d78 !important;
+    pointer-events: none !important;
+}
+.auth-input-wrap input {
+    display: block !important;
+    position: static !important;
+    flex: 1 1 auto !important;
+    width: 1% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    color: #19395f !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font: 500 16px/1.3 Inter, "Segoe UI", Arial, sans-serif !important;
+    text-indent: 0 !important;
+    letter-spacing: normal !important;
+}
+.auth-input-wrap input::placeholder { color: #9aabc2 !important; opacity: 1 !important; }
+.auth-password-toggle {
+    display: inline-flex !important;
+    position: static !important;
+    flex: 0 0 34px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 38px !important;
+    margin: 0 !important;
+    padding: 4px !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    color: #0b397d !important;
+    background: transparent !important;
+    cursor: pointer !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+.auth-password-toggle[hidden] { display: none !important; }
+.auth-password-toggle .eye-icon {
+    display: block !important;
+    width: 23px !important;
+    height: 23px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 2 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+}
+.auth-submit {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: static !important;
+    width: 100% !important;
+    height: clamp(52px, 7.4vh, 64px) !important;
+    margin: 2px 0 0 !important;
+    padding: 0 18px !important;
+    border: 0 !important;
+    border-radius: 34px !important;
+    color: #fff !important;
+    background: linear-gradient(100deg,#082f6d,#075bbd) !important;
+    font-size: 16px !important;
+    font-weight: 900 !important;
+    line-height: 1.2 !important;
+    box-shadow: 0 8px 18px rgba(4,56,127,.18) !important;
+    cursor: pointer !important;
+}
+.auth-submit span { display: inline !important; margin-left: 8px !important; font-size: 19px !important; }
+.auth-register {
+    display: block !important;
+    position: static !important;
+    margin: clamp(14px, 2.2vh, 20px) 0 0 !important;
+    color: #7b8ca5 !important;
+    text-align: center !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+}
+.auth-register a { color: #0755b6 !important; font-weight: 850 !important; text-decoration: none !important; }
+.auth-forgot {
+    display: block !important;
+    position: static !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: clamp(14px, 2.3vh, 22px) auto 0 !important;
+    padding: 7px 10px !important;
+    color: #0755b6 !important;
+    background: transparent !important;
+    font-size: 15px !important;
+    font-weight: 850 !important;
+    line-height: 1.4 !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+}
+.auth-forgot span { display: inline !important; margin-right: 5px !important; }
+.auth-copyright {
+    display: block !important;
+    position: static !important;
+    margin: auto 0 0 !important;
+    padding-top: 14px !important;
+    color: #8797ad !important;
+    text-align: center !important;
+    font-size: 13px !important;
+}
+.auth-login-divider, .auth-login-hint { display: none !important; }
+@media (max-height: 760px) and (min-width: 761px) {
+    .auth-panel { padding-top: 14px !important; padding-bottom: 12px !important; }
+    .auth-heading { margin-bottom: 12px !important; }
+    .auth-tabs { margin-bottom: 12px !important; }
+    .auth-tabs a { height: 42px !important; }
+    .auth-form { gap: 11px !important; }
+    .auth-field label { margin-bottom: 5px !important; }
+    .auth-input-wrap { height: 46px !important; min-height: 46px !important; }
+    .auth-submit { height: 47px !important; }
+    .auth-register, .auth-forgot { margin-top: 8px !important; }
+}
+@media (max-width: 760px) {
+    html, body.auth-page { position: static !important; height: auto !important; min-height: 100% !important; overflow-x: hidden !important; overflow-y: auto !important; }
+    .auth-shell { display: flex !important; flex-direction: column !important; height: auto !important; min-height: 100svh !important; max-height: none !important; overflow: visible !important; }
+    .auth-story { width: 100% !important; height: min(62vh, 520px) !important; min-height: 340px !important; flex: 0 0 auto !important; background-position: center !important; }
+    .auth-panel { width: 100% !important; height: auto !important; max-height: none !important; min-height: 0 !important; padding: 28px clamp(20px, 6vw, 42px) 22px !important; border-radius: 26px 26px 0 0 !important; overflow: visible !important; }
+    .auth-panel-content { max-width: 560px !important; }
+    .auth-copyright { margin-top: 18px !important; }
+}
+
+
+/* === Refined desktop card: compact size, original racket-and-ball mark, aligned eye === */
+@media (min-width: 761px) {
+    .auth-shell {
+        grid-template-columns: minmax(0, 60%) minmax(0, 40%) !important;
+        align-items: stretch !important;
+    }
+
+    .auth-panel {
+        display: flex !important;
+        align-self: center !important;
+        justify-self: center !important;
+        width: min(calc(100% - 52px), 650px) !important;
+        height: auto !important;
+        max-height: calc(100dvh - 48px) !important;
+        min-height: 0 !important;
+        margin: 0 auto !important;
+        padding: 20px 42px 17px !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        border: 1px solid rgba(220, 231, 245, .95) !important;
+        border-radius: 30px !important;
+        background: rgba(255,255,255,.97) !important;
+        box-shadow: 0 18px 55px rgba(11, 48, 100, .16) !important;
+    }
+
+    .auth-panel-content {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+        max-width: 540px !important;
+        margin: 0 auto !important;
+    }
+
+    .auth-racket-mark {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        height: 82px !important;
+        margin: 0 auto 4px !important;
+        padding: 0 !important;
+    }
+
+    .auth-racket-mark > span,
+    .auth-racket-mark > svg {
+        display: none !important;
+    }
+
+    .auth-racket-mark > img {
+        display: block !important;
+        width: 92px !important;
+        height: 82px !important;
+        object-fit: contain !important;
+        object-position: center !important;
+    }
+
+    .auth-heading {
+        margin-bottom: 16px !important;
+    }
+
+    .auth-heading h1 {
+        font-size: clamp(30px, 2.4vw, 38px) !important;
+        margin-bottom: 6px !important;
+    }
+
+    .auth-tabs {
+        margin-bottom: 16px !important;
+    }
+
+    .auth-tabs a,
+    .auth-tabs a.is-active {
+        height: 48px !important;
+    }
+
+    .auth-message {
+        margin-bottom: 14px !important;
+        padding: 10px 14px !important;
+        font-size: 13px !important;
+    }
+
+    .auth-form {
+        gap: 13px !important;
+    }
+
+    .auth-field label {
+        margin-bottom: 6px !important;
+        font-size: 14px !important;
+    }
+
+    .auth-input-wrap,
+    .auth-input-wrap:focus-within {
+        height: 52px !important;
+        min-height: 52px !important;
+        padding: 0 48px 0 16px !important;
+    }
+
+    .auth-input-wrap input {
+        padding: 0 !important;
+        font-size: 15px !important;
+    }
+
+    .auth-input-wrap--password input {
+        padding-right: 0 !important;
+    }
+
+    .auth-password-toggle {
+        display: inline-flex !important;
+        position: absolute !important;
+        top: 50% !important;
+        right: 12px !important;
+        left: auto !important;
+        z-index: 4 !important;
+        width: 32px !important;
+        min-width: 32px !important;
+        height: 32px !important;
+        margin: 0 !important;
+        padding: 4px !important;
+        transform: translateY(-50%) !important;
+        border: 0 !important;
+        border-radius: 50% !important;
+        background: transparent !important;
+        color: #0b397d !important;
+        cursor: pointer !important;
+    }
+
+    .auth-password-toggle:hover {
+        background: #edf3ff !important;
+    }
+
+    .auth-password-toggle .eye-icon {
+        width: 22px !important;
+        height: 22px !important;
+    }
+
+    .auth-submit {
+        height: 54px !important;
+        margin-top: 2px !important;
+    }
+
+    .auth-register {
+        margin-top: 13px !important;
+    }
+
+    .auth-forgot {
+        margin-top: 10px !important;
+    }
+
+    .auth-copyright {
+        flex: 0 0 auto !important;
+        margin: 12px 0 0 !important;
+        padding-top: 0 !important;
+    }
+}
+
+@media (max-width: 760px) {
+    .auth-racket-mark {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        height: 72px !important;
+        margin-bottom: 4px !important;
+    }
+    .auth-racket-mark > span,
+    .auth-racket-mark > svg { display: none !important; }
+    .auth-racket-mark > img {
+        display: block !important;
+        width: 82px !important;
+        height: 70px !important;
+        object-fit: contain !important;
+    }
+    .auth-input-wrap--password { position: relative !important; }
+    .auth-password-toggle {
+        position: absolute !important;
+        top: 50% !important;
+        right: 10px !important;
+        left: auto !important;
+        transform: translateY(-50%) !important;
+    }
+}
+
+/* Registration form shares the login panel visual language while allowing vertical scroll. */
+.auth-panel--register { overflow-y:auto !important; }
+.auth-panel--register .auth-panel-content { max-width: 560px !important; }
+.auth-register-form { display:grid !important; grid-template-columns:1fr 1fr; column-gap:14px; row-gap:10px; }
+.auth-register-form .auth-field { margin:0 !important; min-width:0; }
+.auth-register-form .auth-field:nth-child(2), .auth-register-form .auth-field:nth-child(3), .auth-register-form .auth-field:nth-child(4), .auth-register-form .auth-submit { grid-column:1 / -1; }
+.auth-register-form .auth-field label { margin-bottom:5px !important; }
+.auth-register-form .auth-input-wrap input { min-height:44px !important; }
+.auth-register-form .auth-submit { margin-top:8px !important; }
+.auth-optional { color:#7890ae; font-size:12px; font-weight:500; }
+.auth-panel--register .auth-heading { margin-bottom:12px !important; }
+.auth-panel--register .auth-tabs { margin-bottom:12px !important; }
+.auth-panel--register .auth-register { margin-top:12px !important; }
+@media(max-width:900px){.auth-shell{grid-template-columns:1fr !important}.auth-story{display:none !important}.auth-panel{border-radius:0 !important;padding:24px 20px !important}.auth-panel--register{overflow-y:auto !important}.auth-register-form{grid-template-columns:1fr}.auth-register-form .auth-field,.auth-register-form .auth-submit{grid-column:1}}
+
+
+/* Registration page: same right-side position as login, compact enough for one viewport. */
+@media (min-width: 761px) {
+    .auth-panel.auth-panel--register {
+        justify-content: center !important;
+        padding: clamp(12px, 1.8vh, 20px) clamp(22px, 3.2vw, 52px) !important;
+    }
+    .auth-panel--register .auth-panel-content {
+        width: 100% !important;
+        max-width: 620px !important;
+        margin: auto !important;
+    }
+    .auth-panel--register .auth-heading {
+        margin-bottom: clamp(8px, 1.35vh, 13px) !important;
+    }
+    .auth-panel--register .auth-heading h1 {
+        font-size: clamp(27px, 2.4vw, 36px) !important;
+        margin-bottom: 5px !important;
+    }
+    .auth-panel--register .auth-heading p {
+        font-size: clamp(13px, 1.05vw, 16px) !important;
+    }
+    .auth-panel--register .auth-tabs {
+        margin-bottom: clamp(9px, 1.5vh, 14px) !important;
+    }
+    .auth-panel--register .auth-tabs a {
+        height: clamp(38px, 5.1vh, 48px) !important;
+    }
+    .auth-panel--register .auth-form.auth-register-form {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        column-gap: 12px !important;
+        row-gap: clamp(7px, 1.15vh, 11px) !important;
+    }
+    .auth-panel--register .auth-register-form .auth-field {
+        min-width: 0 !important;
+    }
+    .auth-panel--register .auth-register-form .auth-field:nth-child(2),
+    .auth-panel--register .auth-register-form .auth-field:nth-child(3),
+    .auth-panel--register .auth-register-form .auth-field:nth-child(4),
+    .auth-panel--register .auth-register-form .auth-field:nth-child(7),
+    .auth-panel--register .auth-register-form .auth-field:nth-child(8) {
+        grid-column: 1 / -1 !important;
+    }
+    .auth-panel--register .auth-register-form .auth-field label {
+        margin-bottom: 4px !important;
+        font-size: 13px !important;
+    }
+    .auth-panel--register .auth-register-form .auth-input-wrap {
+        height: clamp(38px, 5.1vh, 46px) !important;
+        min-height: 38px !important;
+        padding: 0 13px !important;
+    }
+    .auth-panel--register .auth-register-form .auth-input-wrap input {
+        font-size: 14px !important;
+    }
+    .auth-panel--register .auth-register-form .auth-password-toggle {
+        flex-basis: 28px !important;
+        width: 28px !important;
+        min-width: 28px !important;
+        height: 30px !important;
+    }
+    .auth-panel--register .auth-register-form .auth-submit {
+        grid-column: 1 / -1 !important;
+        height: clamp(42px, 5.4vh, 50px) !important;
+        margin-top: 2px !important;
+        font-size: 15px !important;
+    }
+    .auth-panel--register .auth-register {
+        margin-top: clamp(7px, 1.2vh, 11px) !important;
+        font-size: 13px !important;
+    }
+    .auth-panel--register .auth-copyright {
+        padding-top: 7px !important;
+        font-size: 12px !important;
+    }
+}
+@media (max-height: 760px) and (min-width: 761px) {
+    .auth-panel.auth-panel--register { padding-top: 8px !important; padding-bottom: 8px !important; }
+    .auth-panel--register .auth-heading { margin-bottom: 7px !important; }
+    .auth-panel--register .auth-tabs { margin-bottom: 7px !important; }
+    .auth-panel--register .auth-form.auth-register-form { row-gap: 6px !important; }
+    .auth-panel--register .auth-register-form .auth-input-wrap { height: 36px !important; min-height: 36px !important; }
+    .auth-panel--register .auth-register-form .auth-submit { height: 39px !important; }
+    .auth-panel--register .auth-register { margin-top: 5px !important; }
+}
+@media (max-width: 760px) {
+    .auth-panel--register .auth-register-form {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        column-gap: 10px !important;
+        row-gap: 11px !important;
+    }
+    .auth-panel--register .auth-register-form .auth-field:nth-child(2),
+    .auth-panel--register .auth-register-form .auth-field:nth-child(3),
+    .auth-panel--register .auth-register-form .auth-field:nth-child(4),
+    .auth-panel--register .auth-register-form .auth-field:nth-child(7),
+    .auth-panel--register .auth-register-form .auth-field:nth-child(8) {
+        grid-column: 1 / -1 !important;
+    }
+    .auth-panel--register .auth-register-form .auth-input-wrap {
+        height: 44px !important;
+        min-height: 44px !important;
+    }
+}
+
+
+/* Fix: confirmation-password field occupies a full row on registration. */
+.auth-panel--register .auth-register-form > .auth-field:nth-of-type(6) {
+    grid-column: 1 / -1 !important;
+}
+
+
+/* Consistent readable typography on login and registration (Roboto like the reference). */
+body.auth-page,
+body.auth-page button,
+body.auth-page input,
+body.auth-page label,
+body.auth-page a,
+body.auth-page p,
+body.auth-page h1,
+body.auth-page h2,
+body.auth-page span,
+body.auth-page b,
+body.auth-page strong {
+    font-family: "Roboto", "Segoe UI", Arial, sans-serif !important;
+    font-synthesis: none;
+}
+body.auth-page .auth-heading h1 {
+    font-weight: 800 !important;
+    letter-spacing: -0.035em !important;
+}
+body.auth-page .auth-heading p {
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+}
+body.auth-page .auth-field label,
+body.auth-page .auth-tabs a,
+body.auth-page .auth-submit {
+    font-weight: 700 !important;
+}
+
+
+/* Final typography and registration layout overrides. */
+body.auth-page,
+body.auth-page input,
+body.auth-page button,
+body.auth-page label,
+body.auth-page a,
+body.auth-page p,
+body.auth-page span {
+    font-family: "Roboto", "Segoe UI", Arial, sans-serif !important;
+}
+body.auth-page .auth-heading h1 {
+    font-family: "Montserrat", "Roboto", "Segoe UI", Arial, sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.035em !important;
+    line-height: 1.15 !important;
+}
+body.auth-page .auth-heading p {
+    font-family: "Roboto", "Segoe UI", Arial, sans-serif !important;
+    font-weight: 400 !important;
+}
+
+/* Registration: username, password and confirmation each get their own row. */
+body.auth-page .auth-panel--register .auth-form.auth-register-form {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 7px !important;
+}
+body.auth-page .auth-panel--register .auth-register-form > .auth-field {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+body.auth-page .auth-panel--register .auth-register-form .auth-input-wrap {
+    width: 100% !important;
+    height: 39px !important;
+    min-height: 39px !important;
+}
+body.auth-page .auth-panel--register .auth-register-form .auth-input-wrap input {
+    width: 100% !important;
+    min-width: 0 !important;
+    font-family: "Roboto", "Segoe UI", Arial, sans-serif !important;
+    font-size: 14px !important;
+}
+body.auth-page .auth-panel--register .auth-register-form .auth-field label {
+    font-family: "Roboto", "Segoe UI", Arial, sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+    margin-bottom: 3px !important;
+}
+body.auth-page .auth-panel--register .auth-register-form .auth-submit {
+    grid-column: 1 / -1 !important;
+    margin-top: 3px !important;
+}
+@media (max-height: 820px) and (min-width: 761px) {
+    body.auth-page .auth-panel--register { padding-top: 9px !important; padding-bottom: 9px !important; }
+    body.auth-page .auth-panel--register .auth-heading { margin-bottom: 7px !important; }
+    body.auth-page .auth-panel--register .auth-tabs { margin-bottom: 7px !important; }
+    body.auth-page .auth-panel--register .auth-form.auth-register-form { row-gap: 5px !important; }
+    body.auth-page .auth-panel--register .auth-register-form .auth-input-wrap { height: 35px !important; min-height: 35px !important; }
+    body.auth-page .auth-panel--register .auth-register-form .auth-field label { margin-bottom: 2px !important; }
+    body.auth-page .auth-panel--register .auth-register-form .auth-submit { height: 38px !important; }
+}
+
+
+/* PickleHub registration: one field per row for clear reading and no side-by-side labels. */
+.auth-panel--register .auth-register-form {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 10px !important;
+    column-gap: 0 !important;
+}
+.auth-panel--register .auth-register-form > .auth-field,
+.auth-panel--register .auth-register-form > .auth-submit {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+.auth-panel--register .auth-register-form .auth-input-wrap {
+    width: 100% !important;
+}
+@media (min-width: 761px) {
+    .auth-panel--register {
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+}
+
+/* Required fields marker on registration form */
+.auth-panel--register .auth-required {
+    color: #e53935;
+    font-weight: 800;
+}
+
+
+/* Inline registration validation: visible directly below the related field. */
+.auth-panel--register .auth-inline-error {
+    display: block;
+    margin: 5px 0 0 2px;
+    color: #dc2626;
+    font-family: "Roboto", "Segoe UI", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+}
+.auth-panel--register .auth-inline-error[hidden] {
+    display: none !important;
+}
+.auth-panel--register .auth-register-form input.is-invalid {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, .10) !important;
+}
+.auth-panel--register .auth-register-form input.is-valid {
+    border-color: #16a34a !important;
+}
+
+/* Always-visible inline validation messages for registration. */
+.auth-panel--register .auth-inline-error {
+  display: block !important;
+  width: 100%;
+  margin: 5px 0 2px 2px;
+  color: #dc2626 !important;
+  font-family: "Roboto", "Segoe UI", Arial, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+}
+.auth-panel--register .auth-inline-error[hidden] { display: none !important; }
+.auth-panel--register .auth-register-form input.is-invalid {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 2px rgba(239,68,68,.10) !important;
+}

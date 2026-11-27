@@ -1,0 +1,227 @@
+/* PickleHub reference-inspired UI: court photography, navy surfaces and neon-lime accents. */
+:root {
+  --ph-navy:#031f2d; --ph-navy-2:#073747; --ph-navy-3:#0b4a55;
+  --ph-lime:#d7ff00; --ph-lime-2:#baf20b; --ph-ink:#102d39;
+  --ph-line:#d8e5e8; --ph-paper:#fff; --ph-muted:#a9c0c7;
+}
+body.app-private.app-role-admin,
+body.app-private.app-role-staff,
+body.app-private.app-role-customer {
+  background: radial-gradient(ellipse at 78% 0%, #0d5360 0, transparent 34%), linear-gradient(135deg,#031e2b,#073544 58%,#052a37);
+  color:#f4fbfc;
+  min-height:100vh;
+}
+body.app-private .app-shell { min-height:100vh; }
+body.app-private .app-sidebar {
+  width:278px; padding:14px 12px 12px; border-right:1px solid rgba(214,255,0,.65);
+  background:linear-gradient(180deg,rgba(2,28,42,.99),rgba(3,39,53,.99));
+  box-shadow:10px 0 34px rgba(0,0,0,.28);
+}
+body.app-private .app-sidebar::after {
+  content:""; position:absolute; z-index:0; left:-45px; right:-45px; bottom:-38px; height:210px;
+  opacity:.24; pointer-events:none;
+  background:linear-gradient(145deg,transparent 0 38%,#9bc900 38.5% 41%,transparent 41.5%),
+             linear-gradient(155deg,transparent 0 58%,#d7ff00 58.5% 61%,transparent 61.5%),
+             url('../images/racket-mark-transparent.png') no-repeat 82% 65% / 185px auto;
+}
+body.app-private .app-sidebar > * { position:relative; z-index:1; }
+body.app-private .app-sidebar-head { padding:7px 7px 17px; border-bottom:1px solid rgba(255,255,255,.15); }
+body.app-private .app-sidebar-brand { gap:11px; }
+body.app-private .app-brand-icon { width:48px;height:48px;flex-basis:48px;border-radius:14px;background:var(--ph-lime);color:#082c37; }
+body.app-private .app-sidebar-brand strong { font-size:1.22rem;font-weight:900;letter-spacing:-.04em; }
+body.app-private .app-sidebar-brand small { color:#c1d5d9;font-size:.75rem; }
+body.app-private .app-nav-section { padding:.7rem .05rem .8rem; }
+body.app-private .app-nav-section + .app-nav-section { border-top:1px solid rgba(255,255,255,.12); }
+body.app-private .app-nav-caption { color:#9bb7be;padding:.45rem .75rem .55rem;font-size:.68rem;letter-spacing:.14em; }
+body.app-private .app-nav-link { min-height:45px;margin:3px 0;padding:.65rem .8rem;border-radius:10px;color:#edf7f8;font-weight:650; }
+body.app-private .app-nav-link:hover { background:rgba(255,255,255,.10);color:#fff;transform:translateX(2px); }
+body.app-private .app-nav-link.active { background:linear-gradient(100deg,#e0ff38,#bfff00);color:#092d38;box-shadow:0 5px 18px rgba(194,255,0,.24);font-weight:900; }
+body.app-private .app-nav-link.active .app-nav-icon { color:#092d38; }
+body.app-private .app-nav-icon { font-size:1.22rem; }
+body.app-private .app-sidebar-account { border-top:1px solid rgba(255,255,255,.2); }
+body.app-private .app-account-avatar { background:var(--ph-lime);color:#092d38;width:42px;height:42px; }
+body.app-private .app-account-detail strong { color:#fff; }
+body.app-private .app-account-detail small { color:#bdd0d4; }
+body.app-private .app-logout-button { border:1px solid rgba(214,255,0,.55);border-radius:10px;color:#f5fbfc; }
+body.app-private .app-main-area { margin-left:278px; min-height:100vh; }
+body.app-private .app-content { max-width:none;padding:22px clamp(16px,2vw,30px) 34px; }
+body.app-private .app-footer { background:rgba(1,23,34,.45);border-top:1px solid rgba(255,255,255,.12);color:#aec3c9; }
+body.app-private .app-footer .text-muted { color:#aec3c9!important; }
+body.app-private .app-footer a { color:#d9ff2f; }
+body.app-private .app-mobile-bar { background:#031f2d;border-bottom:1px solid rgba(214,255,0,.5); }
+
+/* Admin and staff: photographic sports banner, dark work area, crisp white data tables. */
+body.app-private.app-role-admin .page-heading,
+body.app-private.app-role-staff .page-heading {
+  min-height:142px;display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;
+  margin:0 0 20px;padding:26px 30px;border:1px solid rgba(215,255,0,.5);border-top:4px solid var(--ph-lime);
+  border-radius:18px;color:#fff;
+  background:linear-gradient(90deg,rgba(2,28,41,.98) 0%,rgba(3,42,54,.88) 48%,rgba(3,42,54,.18) 100%),url('../images/courts/pickleball-court-1.jpg') center 48%/cover;
+  box-shadow:0 14px 35px rgba(0,0,0,.22);
+}
+body.app-private.app-role-admin .page-heading::after,
+body.app-private.app-role-staff .page-heading::after {
+  content:"";position:absolute;z-index:-1;right:-50px;top:-60px;width:45%;height:230px;transform:rotate(-13deg);
+  background:linear-gradient(165deg,transparent 0 24%,rgba(215,255,0,.9) 24.5% 30%,transparent 30.5% 100%);
+}
+body.app-private.app-role-admin .page-heading h1,
+body.app-private.app-role-staff .page-heading h1 { color:#fff;font-size:clamp(1.8rem,3vw,2.55rem);font-weight:950;letter-spacing:-.045em;text-shadow:0 2px 14px #00151e; }
+body.app-private.app-role-admin .page-heading .text-muted,
+body.app-private.app-role-staff .page-heading .text-muted,
+body.app-private.app-role-admin .page-heading p,
+body.app-private.app-role-staff .page-heading p { color:#e2f1f3!important; }
+body.app-private.app-role-admin .card,
+body.app-private.app-role-staff .card,
+body.app-private.app-role-admin .stat-card,
+body.app-private.app-role-staff .stat-card { border:1px solid rgba(192,226,230,.42);border-radius:15px;box-shadow:0 12px 28px rgba(0,0,0,.17); }
+body.app-private.app-role-admin .card-header,
+body.app-private.app-role-staff .card-header { background:#f0f8e9;color:#123743;font-weight:850; }
+body.app-private.app-role-admin .card-body,
+body.app-private.app-role-staff .card-body { color:#153542; }
+body.app-private.app-role-admin .table-responsive,
+body.app-private.app-role-staff .table-responsive { border-radius:12px; }
+body.app-private.app-role-admin .table,
+body.app-private.app-role-staff .table { background:#fff;color:#142f3a; }
+body.app-private.app-role-admin .table thead th,
+body.app-private.app-role-staff .table thead th { background:#e7f5dc;color:#123b42;border-bottom:1px solid #c9dfcb;font-weight:900; }
+body.app-private.app-role-admin .form-label,
+body.app-private.app-role-staff .form-label { color:#173744;font-weight:750; }
+body.app-private.app-role-admin .btn-success,
+body.app-private.app-role-staff .btn-success { --bs-btn-bg:#d5ff00;--bs-btn-border-color:#c4ed00;--bs-btn-hover-bg:#bce800;--bs-btn-hover-border-color:#b1dc00;--bs-btn-color:#092b36;--bs-btn-hover-color:#092b36;--bs-btn-active-color:#092b36;font-weight:900;box-shadow:0 5px 15px rgba(194,255,0,.16); }
+body.app-private.app-role-admin .btn-outline-success,
+body.app-private.app-role-staff .btn-outline-success { --bs-btn-color:#08734f;--bs-btn-border-color:#5d9b7d;--bs-btn-hover-bg:#08734f;--bs-btn-hover-border-color:#08734f; }
+body.app-private.app-role-admin .stat-card,
+body.app-private.app-role-staff .stat-card { background:linear-gradient(135deg,#f4ffe6,#dff7c4); }
+body.app-private.app-role-admin .stat-value,
+body.app-private.app-role-staff .stat-value { color:#0b754d; }
+body.app-private.app-role-admin .schedule-timeline-card,
+body.app-private.app-role-staff .schedule-timeline-card { overflow:hidden; }
+
+/* Customer portal: large sports hero and brighter booking cards over navy court backdrop. */
+body.app-private.app-role-customer .app-content { padding-top:20px; }
+body.app-private.app-role-customer .portal-page { max-width:none; }
+body.app-private.app-role-customer .portal-list-heading.portal-page-heading {
+  position:relative;isolation:isolate;overflow:hidden;min-height:150px;display:flex;align-items:center;
+  margin:0 0 20px;padding:26px 30px;border:1px solid rgba(215,255,0,.5);border-top:4px solid var(--ph-lime);border-radius:18px;
+  background:linear-gradient(90deg,rgba(2,29,42,.98),rgba(3,49,61,.88) 55%,rgba(4,52,59,.18)),url('../images/courts/pickleball-court-2.jpg') center 48%/cover;
+  box-shadow:0 14px 35px rgba(0,0,0,.22);
+}
+body.app-private.app-role-customer .portal-list-heading.portal-page-heading::after {
+  content:"";position:absolute;z-index:-1;right:-45px;top:-65px;width:43%;height:230px;transform:rotate(-13deg);
+  background:linear-gradient(165deg,transparent 0 24%,rgba(215,255,0,.9) 24.5% 30%,transparent 30.5% 100%);
+}
+body.app-private.app-role-customer .portal-list-heading h1 { color:#fff;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:950;text-shadow:0 2px 12px #00151e; }
+body.app-private.app-role-customer .portal-list-heading p { color:#e2f1f3; }
+body.app-private.app-role-customer .portal-kicker { color:#d7ff00; }
+body.app-private.app-role-customer .portal-panel,
+body.app-private.app-role-customer .portal-filter-panel,
+body.app-private.app-role-customer .portal-form-panel,
+body.app-private.app-role-customer .portal-booking-card,
+body.app-private.app-role-customer .card { border:1px solid #d5e4e7;border-radius:15px;background:#fff;color:#163541;box-shadow:0 10px 26px rgba(0,0,0,.15); }
+body.app-private.app-role-customer .portal-panel h2,
+body.app-private.app-role-customer .portal-filter-panel h2,
+body.app-private.app-role-customer .card h2 { color:#103543; }
+body.app-private.app-role-customer .portal-panel p,
+body.app-private.app-role-customer .portal-filter-panel p { color:#617681; }
+body.app-private.app-role-customer .portal-court-card { border-radius:16px;background:#fff;box-shadow:0 12px 28px rgba(0,0,0,.18); }
+body.app-private.app-role-customer .portal-court-card img { transition:transform .35s ease; }
+body.app-private.app-role-customer .portal-court-card:hover img { transform:scale(1.035); }
+body.app-private.app-role-customer .portal-booking-card { border-left:5px solid #bdf000; }
+body.app-private.app-role-customer .portal-steps li strong { color:#103c47; }
+body.app-private.app-role-customer .timeline-intro {
+  position:relative;isolation:isolate;overflow:hidden;min-height:190px;padding:28px 30px;border:1px solid rgba(215,255,0,.5);border-top:4px solid var(--ph-lime);
+  border-radius:18px;background:linear-gradient(90deg,rgba(2,28,41,.98),rgba(3,48,60,.83) 57%,rgba(3,48,60,.2)),url('../images/courts/pickleball-court-2.jpg') center/cover;
+  box-shadow:0 14px 35px rgba(0,0,0,.22);
+}
+body.app-private.app-role-customer .timeline-intro h1 { color:#fff;font-weight:950; }
+body.app-private.app-role-customer .timeline-intro p { color:#e3f3f4; }
+body.app-private.app-role-customer .timeline-eyebrow,
+body.app-private.app-role-customer .timeline-kicker { color:#d7ff00; }
+body.app-private.app-role-customer .timeline-heading h2 { color:#fff; }
+body.app-private.app-role-customer .timeline-help,
+body.app-private.app-role-customer .timeline-count { color:#d4e5e8; }
+body.app-private.app-role-customer .timeline-scroll { border:1px solid #b9d1d6;border-radius:14px;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.18); }
+body.app-private.app-role-customer .timeline-selection { border:1px solid #d5e6d8;border-radius:14px;background:#f7fff1; }
+body.app-private.app-role-customer .btn-success { --bs-btn-bg:#d5ff00;--bs-btn-border-color:#c4ed00;--bs-btn-hover-bg:#bce800;--bs-btn-color:#092b36;--bs-btn-hover-color:#092b36;font-weight:900; }
+
+/* Keep every role scrollable; only the fixed navigation rail scrolls internally. */
+html:has(body.app-private), body.app-private { height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important; }
+body.app-private .app-shell { height:auto!important;min-height:100vh!important;overflow:visible!important; }
+body.app-private .app-main-area, body.app-private .app-content { height:auto!important;min-height:0!important;overflow:visible!important; }
+body.app-private .app-sidebar { overflow:hidden; }
+body.app-private .app-sidebar-nav { min-height:0;overflow-y:auto;overscroll-behavior:contain; }
+body.app-private .timeline-scroll { max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain; }
+@media(max-width:991.98px){
+ body.app-private .app-sidebar{width:min(300px,88vw)}
+ body.app-private .app-main-area{margin-left:0}
+ body.app-private .app-content{padding:15px 12px 28px}
+ body.app-private.app-role-admin .page-heading,body.app-private.app-role-staff .page-heading,body.app-private.app-role-customer .portal-list-heading.portal-page-heading{min-height:125px;padding:20px}
+ body.app-private.app-role-customer .timeline-intro{grid-template-columns:1fr;min-height:0;padding:20px}
+}
+@media(max-width:575.98px){
+ body.app-private .app-sidebar{width:min(290px,88vw)}
+ body.app-private.app-role-admin .page-heading,body.app-private.app-role-staff .page-heading{align-items:flex-start}
+ body.app-private.app-role-admin .page-heading .btn,body.app-private.app-role-staff .page-heading .btn{width:100%}
+ body.app-private.app-role-customer .portal-list-heading.portal-page-heading{align-items:flex-start}
+}
+
+/* Global scroll recovery: all authenticated roles and all feature pages. */
+html:has(body.app-private),
+html:has(body.app-private) body,
+body.app-private {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: auto !important;
+}
+body.app-private .app-shell {
+  display: flex !important;
+  align-items: stretch !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  overflow: visible !important;
+}
+body.app-private .app-main-area {
+  min-height: 100vh !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+body.app-private .app-content {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  overscroll-behavior: auto !important;
+}
+body.app-private .app-sidebar {
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  height: 100dvh !important;
+  overflow: hidden !important;
+}
+body.app-private .app-sidebar-nav {
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  scrollbar-width: thin;
+}
+body.app-private .table-responsive,
+body.app-private .schedule-timeline-scroll,
+body.app-private .schedule-timeline-grid-wrap,
+body.app-private .booking-timeline-scroll {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overscroll-behavior-x: contain;
+}
+body.app-private .schedule-timeline-card,
+body.app-private .card,
+body.app-private .portal-panel {
+  max-height: none;
+}
+@media (max-width: 991.98px) {
+  body.app-private .app-shell { display: block !important; }
+  body.app-private .app-main-area { margin-left: 0 !important; }
+  body.app-private .app-sidebar { height: 100dvh !important; }
+}

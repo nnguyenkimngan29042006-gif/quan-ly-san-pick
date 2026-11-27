@@ -1,0 +1,10 @@
+# Chặn truy cập trực tiếp các script nội bộ theo mặc định.
+<IfModule mod_authz_core.c>
+    Require all denied
+
+    # Chỉ cho phép truy cập file migration từ máy chủ cục bộ.
+    # Bên trong PHP vẫn bắt buộc phải đăng nhập bằng tài khoản Admin.
+    <Files "migrate_full_features.php">
+        Require local
+    </Files>
+</IfModule>

@@ -1,0 +1,79 @@
+/* PickleHub customer UI: compact, readable sports dashboard inspired by the admin reference. */
+body.app-private.app-role-customer {
+  background: #edf4f1 !important;
+  color: #123642 !important;
+  --customer-ink: #123642;
+  --customer-muted: #627780;
+  --customer-line: #d7e5df;
+  --customer-lime: #caff00;
+  --customer-green: #087b57;
+}
+body.app-private.app-role-customer .app-main-area,
+body.app-private.app-role-customer .app-content { color: var(--customer-ink) !important; }
+body.app-private.app-role-customer .app-content { padding: 22px clamp(14px, 2vw, 28px) 36px !important; }
+body.app-private.app-role-customer .app-content h1,
+body.app-private.app-role-customer .app-content h2,
+body.app-private.app-role-customer .app-content h3,
+body.app-private.app-role-customer .app-content h4 { color: var(--customer-ink); }
+body.app-private.app-role-customer .app-content p { color: var(--customer-muted); }
+body.app-private.app-role-customer .portal-panel,
+body.app-private.app-role-customer .portal-filter-panel,
+body.app-private.app-role-customer .portal-form-panel,
+body.app-private.app-role-customer .portal-booking-card,
+body.app-private.app-role-customer .card,
+body.app-private.app-role-customer .timeline-selection,
+body.app-private.app-role-customer .venue-membership,
+body.app-private.app-role-customer .venue-contact {
+  color: var(--customer-ink) !important;
+  background: #fff !important;
+  border: 1px solid var(--customer-line) !important;
+  box-shadow: 0 7px 22px rgba(12, 48, 57, .07) !important;
+}
+body.app-private.app-role-customer .timeline-prices { margin-top: 24px; }
+body.app-private.app-role-customer .timeline-prices > .timeline-heading {
+  display:flex; align-items:end; justify-content:space-between; gap:16px;
+  padding:18px 20px; margin:0 0 12px; border-radius:14px;
+  background:linear-gradient(110deg,#062b3a,#0c5360) !important;
+  border-top:4px solid #caff00; color:#fff;
+}
+body.app-private.app-role-customer .timeline-prices > .timeline-heading h2 { color:#fff !important; margin:3px 0 0; font-weight:900; }
+body.app-private.app-role-customer .timeline-prices > .timeline-heading .timeline-kicker { color:#d8ff22 !important; }
+body.app-private.app-role-customer .timeline-prices > .timeline-heading .venue-price-note { color:#e2eff0 !important; }
+.customer-court-table-wrap { overflow-x:auto; border:1px solid #d5e4e7; border-radius:15px; background:#fff; box-shadow:0 9px 25px rgba(9,47,60,.07); }
+.customer-court-table { width:100%; min-width:760px; border-collapse:separate; border-spacing:0; color:#163541; background:#fff; }
+.customer-court-table thead th { padding:14px 15px; background:#e7f5dc; color:#123b42; border-bottom:1px solid #c9dfcb; text-align:left; font-size:13px; font-weight:900; white-space:nowrap; }
+.customer-court-table tbody td { padding:14px 15px; border-bottom:1px solid #e7eeeb; color:#294650; font-size:14px; vertical-align:middle; }
+.customer-court-table tbody tr:last-child td { border-bottom:0; }
+.customer-court-table tbody tr:hover { background:#f7fbf2; }
+.customer-court-table td strong { color:#123642; }
+.customer-court-code { display:inline-flex; min-width:48px; justify-content:center; padding:6px 11px; border-radius:8px; background:#e4f8c5; color:#245b22; font-weight:900; }
+.customer-court-type { display:inline-block; padding:5px 10px; border-radius:999px; background:#f0f4ed; color:#48615a; font-size:12px; font-weight:750; }
+.customer-court-price { color:#087b57 !important; font-size:15px; white-space:nowrap; }
+.customer-court-select { display:inline-flex; align-items:center; gap:10px; padding:8px 13px; border-radius:8px; background:#caff00; color:#102f37 !important; text-decoration:none; font-size:13px; font-weight:900; white-space:nowrap; }
+.customer-court-select:hover { background:#b8eb00; color:#102f37 !important; }
+body.app-private.app-role-customer .timeline-intro { background:linear-gradient(105deg,#052b3a,#0b5360) !important; border-top:4px solid #caff00; }
+body.app-private.app-role-customer .timeline-intro h1,
+body.app-private.app-role-customer .timeline-intro p { color:#fff !important; }
+body.app-private.app-role-customer .timeline-intro .timeline-eyebrow { color:#d8ff22 !important; }
+body.app-private.app-role-customer .timeline-heading:not(.timeline-prices .timeline-heading) h2 { color:#123642 !important; }
+body.app-private.app-role-customer .timeline-help,
+body.app-private.app-role-customer .timeline-count,
+body.app-private.app-role-customer .venue-facts small { color:#627780 !important; }
+body.app-private.app-role-customer .venue-facts,
+body.app-private.app-role-customer .booking-steps { color:#123642; }
+body.app-private.app-role-customer .timeline-scroll { background:#fff; }
+body.app-private.app-role-customer .timeline-selection h3,
+body.app-private.app-role-customer .timeline-selection strong { color:#123642 !important; }
+body.app-private.app-role-customer .timeline-selection p { color:#627780 !important; }
+body.app-private.app-role-customer .app-footer { background:#062b3a; color:#d4e4e5; }
+body.app-private.app-role-customer .app-footer a { color:#d8ff22; }
+@media (max-width: 767.98px) {
+  body.app-private.app-role-customer .timeline-prices > .timeline-heading { align-items:flex-start; flex-direction:column; padding:15px; }
+  .customer-court-table { min-width:0; }
+  .customer-court-table thead { display:none; }
+  .customer-court-table, .customer-court-table tbody, .customer-court-table tr, .customer-court-table td { display:block; width:100%; }
+  .customer-court-table tbody tr { padding:8px 14px; border-bottom:1px solid #e3ece8; }
+  .customer-court-table tbody td { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:7px 0; border:0; text-align:right; }
+  .customer-court-table tbody td::before { content:attr(data-label); color:#627780; font-size:12px; font-weight:800; text-align:left; }
+  .customer-court-table tbody tr:last-child { border-bottom:0; }
+}
